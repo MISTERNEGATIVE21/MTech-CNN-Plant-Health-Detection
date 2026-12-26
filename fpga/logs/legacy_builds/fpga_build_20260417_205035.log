@@ -1,0 +1,90 @@
+     Working directory: /home/z/my-project/download/verilog_sim
+     FPGA directory:    /home/z/my-project/download/verilog_sim/fpga
+     Build directory:   /home/z/my-project/download/verilog_sim/fpga_build
+     Simulation-only mode - skipping Vivado path
+
+======================================================================
+  STEP 2: Target Board Selection
+======================================================================
+     Using command-line board: Zybo Z10
+
+======================================================================
+  STEP 3: Verify Project Files
+======================================================================
+
+  >> RTL Source Files
+     [OK] rtl/cnn_zybo_z10_top.v
+     [OK] rtl/cnn_fpga_top.v
+     [OK] verilog/cnn_top_vl.v (CNN core)
+
+  >> Constraint Files
+     [OK] constraints/zybo_z10.xdc
+
+  >> Weight Files (.mem)
+     [OK] conv1_weights.mem (from verilog/mem)
+     [OK] conv1_biases.mem (from verilog/mem)
+     [OK] conv2_weights.mem (from verilog/mem)
+     [OK] conv2_biases.mem (from verilog/mem)
+     [OK] fc1_weights.mem (from verilog/mem)
+     [OK] fc1_biases.mem (from verilog/mem)
+     [OK] fc2_weights.mem (from verilog/mem)
+     [OK] fc2_biases.mem (from verilog/mem)
+     [OK] sigmoid_lut.mem (from verilog/mem)
+
+  >> Testbench Files
+     [OK] tb/tb_cnn_fpga.v
+     [OK] tb/tb_cnn_zedboard.v
+     [OK] tb/tb_cnn_zybo.v
+
+  >> Test Pixel Data
+     Found 40 test pixel files
+
+======================================================================
+  STEP 4: Generate Vivado TCL Script
+======================================================================
+     [OK] Copied 9 .mem files to build directory
+     [OK] TCL script generated: /home/z/my-project/download/verilog_sim/fpga_build/build_cnn.tcl
+       Project:  Zybo Z10
+       Part:     xc7z010-1clg400c
+       Top:      cnn_zybo_z10_top
+       RTL:      3 files
+       Mem:      9 files
+
+======================================================================
+  STEP 6: Run Simulation Testbench
+======================================================================
+     Compiling board-specific testbench...
+       /home/z/my-project/download/verilog_sim/iverilog/bin/iverilog -o /home/z/my-project/download/verilog_sim/fpga_build/sim/tb_zybo_z10 -DSIMULATION /home/z/my-project/download/verilog_sim/fpga/tb/tb_cnn_zybo.v /home/z/my-project/download/verilog_sim/fpga/rtl/cnn_zybo_z10_top.v /home/z/my-project/download/verilog_sim/fpga/rtl/cnn_fpga_top.v /home/z/my-project/download/verilog_sim/verilog/cnn_top_vl.v
+     [OK] Board testbench compiled
+     Running simulation...
+     Board Testbench Output:
+       [ZYBO-TB] Starting Zybo Z10-specific test...
+       VCD info: dumpfile tb_cnn_zybo.vcd opened for output.
+       [ZYBO-TB] PASS: LEDs idle (all off)
+       [ZYBO-TB] Zybo Z10 test complete. Full inference test in tb_cnn_fpga.
+     
+Compiling generic FPGA testbench...
+     [OK] Generic testbench compiled
+     Running full inference simulation (6 images)...
+     Generic FPGA Testbench Output:
+       ############################################################
+       #  CNN FPGA TESTBENCH - Plant Health Detector              #
+       #  Testing LED output encoding:                            #
+       #    Healthy   = 2 LEDs (led_result = 4'b0010)             #
+       #    Unhealthy = 1 LED  (led_result = 4'b0001)             #
+       ############################################################
+       ============================================================
+       [TB] Test 1: Healthy Image 0
+       [TB]   Pixel file: sim_data/test_healthy_0.txt
+       [TB]   Expected:   Healthy (0)
+       ============================================================
+       [TB] Loaded 12288 pixels from sim_data/test_healthy_0.txt
+       VCD info: dumpfile tb_cnn_fpga.vcd opened for output.
+       [TB] FATAL: Global timeout reached!
+     Skipping bitstream generation (--sim-only)
+
+======================================================================
+  STEP 7: Generate UART Pixel Sender Utility
+======================================================================
+     [OK] UART pixel sender: /home/z/my-project/download/verilog_sim/fpga_build/send_pixels_uart.py
+       Usage: python3 send_pixels_uart.py --port /dev/ttyUSB0 --file test_healthy_0.txt

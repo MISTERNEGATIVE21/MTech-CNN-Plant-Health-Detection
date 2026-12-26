@@ -13,12 +13,12 @@
       <div class="brand"><span class="brand-dot"></span> CNN Plant Health Detection</div>
       <nav class="nav-links">
         <a href="#pipeline">Pipeline</a>
+        <a href="#training">Training</a>
         <a href="#architecture">RTL &amp; Edge</a>
         <a href="#ppa">PPA Explorer</a>
         <a href="#verification">Verification</a>
-        <a href="#layouts">Silicon Layouts</a>
-        <a href="#edge-ai">Edge AI</a>
-        <a href="#downloads">Thesis &amp; Docs</a>
+        <a href="#layouts">Layouts</a>
+        <a href="#downloads">Docs</a>
       </nav>
       <button id="theme-toggle" class="btn" type="button">Light Mode</button>
     </div>
@@ -61,7 +61,7 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-value">9 Models</div>
-            <div class="kpi-label">Float32 &amp; INT8 TFLite models packaged in Docker for Arduino UNO Q</div>
+            <div class="kpi-label">Float32 &amp; INT8 TFLite models deployed in Docker on Arduino&nbsp;UNO&nbsp;Q</div>
           </div>
         </div>
       </div>
@@ -94,6 +94,77 @@
             <h3>OpenROAD, Genus &amp; DC</h3>
             <p>Sequential rolled FSM reduces 2.3M combinational multipliers to a single shared MAC + Block ROM, achieving clean 50 MHz timing and GDSII streamout.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="training">
+      <div class="container">
+        <h2 class="section-title">Model Training Pipeline &amp; Quantization</h2>
+        <p class="section-desc">
+          Source scripts from the original <code>CUSTOM_CNN_FPGA</code> training suite are now archived in <code>training/</code>, covering PyTorch &amp; Keras baseline training, Hybrid MergeNet experiments, epoch history plots, and ONNX/IP export helpers.
+        </p>
+
+        <div class="gallery-grid" style="margin-bottom:1.5rem;">
+          <div class="gallery-card" data-src="assets/img/training_history_pytorch_50_epochs.png" data-caption="PyTorch 50-Epoch Multi-Class Baseline — Training vs Validation Accuracy/Loss (clear overfitting after epoch ~10, motivating the lighter regularized binary QAT CNN for FPGA/ASIC)">
+            <img class="contain-img" src="assets/img/training_history_pytorch_50_epochs.png" alt="PyTorch 50-Epoch Training History" />
+            <div class="gallery-meta">
+              <h4>PyTorch 50-Epoch Curve</h4>
+              <p>Baseline multi-class convergence &amp; generalization gap</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/training_history_100_epochs.png" data-caption="100-Epoch Baseline Training History — Train reaches ~99.9% while validation plateaus ~56–58%, confirming early stopping and quantization-aware regularization are critical">
+            <img class="contain-img" src="assets/img/training_history_100_epochs.png" alt="100-Epoch Training History" />
+            <div class="gallery-meta">
+              <h4>100-Epoch Baseline Curve</h4>
+              <p>Overfitting diagnostic motivating compact QAT model</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Script / Artifact</th>
+                <th>Framework</th>
+                <th>Purpose</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">train.py / new_train.py</td>
+                <td>PyTorch / Keras</td>
+                <td class="wrap">Baseline CNN training pipelines with augmentation, history plotting, and checkpointing</td>
+                <td class="mono">training/</td>
+              </tr>
+              <tr>
+                <td class="mono">advanced_train.py</td>
+                <td>PyTorch</td>
+                <td class="wrap">Extended training workflow with scheduling, monitoring, and export helpers</td>
+                <td class="mono">training/</td>
+              </tr>
+              <tr>
+                <td class="mono">hybrid_mergenet_pytorch.py</td>
+                <td>PyTorch</td>
+                <td class="wrap">Lightweight hybrid MergeNet architecture + 330 KB saved checkpoint</td>
+                <td class="mono">training/weights/</td>
+              </tr>
+              <tr>
+                <td class="mono">generate_ip.py / convert_keras_to_ip.py</td>
+                <td>Python / HLS</td>
+                <td class="wrap">Weight &amp; IP conversion helpers bridging trained models to FPGA flows</td>
+                <td class="mono">training/</td>
+              </tr>
+              <tr>
+                <td class="mono">generate_test_pixels.py</td>
+                <td>NumPy + PIL</td>
+                <td class="wrap">Resizes leaf images to 64&times;64 RGB, ImageNet-normalizes, and quantizes to Q7.8 <code>.mem/.txt</code></td>
+                <td class="mono">sim/python_ref/</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

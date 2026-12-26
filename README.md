@@ -173,6 +173,10 @@ MTech-CNN-Plant-Health-Detection/
 │   ├── README.md                # Edge AI setup & Docker guide
 │   ├── src/                     # Flask Web UI, headless camera feed, Tkinter GUI, labels
 │   └── models/                  # 9 Float32 & INT8 .tflite models
+├── training/
+│   ├── *.py                     # PyTorch/Keras training, Hybrid MergeNet, monitoring & IP export scripts
+│   ├── plots/                   # Training vs validation accuracy/loss curve PNGs (5, 50, 100 epochs)
+│   └── weights/                 # final_hybrid_mergenet_pytorch.pth (330 KB)
 ├── verification/
 │   ├── verify_sim/              # Primary SV regression + 43-signal bind SVA + 59-bin coverage
 │   ├── coverification_package/  # Dual-engine (Verilator + Icarus) coverification + fixed cov_summary.py

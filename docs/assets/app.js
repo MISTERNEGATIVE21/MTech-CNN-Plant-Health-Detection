@@ -241,13 +241,33 @@ function renderChart(datasetKey, metricKey) {
 }
 
 function initUI() {
-  // Theme toggle
+  // Theme toggle (persisted in localStorage)
   const toggle = document.getElementById("theme-toggle");
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    toggle.textContent = savedTheme === "light" ? "Dark Mode" : "Light Mode";
+  }
   toggle.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
     toggle.textContent = next === "light" ? "Dark Mode" : "Light Mode";
   });
+
+  // Active nav highlight on scroll
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(s => obs.observe(s));
+  }
 
   // Architecture tabs
   const archTabs = document.querySelectorAll("[data-arch]");

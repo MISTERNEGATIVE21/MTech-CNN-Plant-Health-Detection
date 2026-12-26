@@ -1,0 +1,47 @@
+     Working directory: /home/z/my-project/download/verilog_sim
+     FPGA directory:    /home/z/my-project/download/verilog_sim/fpga
+     Build directory:   /home/z/my-project/download/verilog_sim/fpga_build
+
+======================================================================
+  STEP 1: Vivado Path Configuration
+======================================================================
+     Using command-line path: /opt/Xilinx/Vivado/2023.2
+     [WARN] Vivado binary not found at /opt/Xilinx/Vivado/2023.2/bin/vivado
+     Continuing anyway - you may need to fix the path later.
+
+======================================================================
+  STEP 2: Target Board Selection
+======================================================================
+     Using command-line board: Zedboard
+
+======================================================================
+  STEP 3: Verify Project Files
+======================================================================
+
+  >> RTL Source Files
+     [OK] rtl/cnn_zedboard_top.v
+     [OK] rtl/cnn_fpga_top.v
+     [OK] verilog/cnn_top_vl.v (CNN core)
+
+  >> Constraint Files
+     [OK] constraints/zedboard.xdc
+
+  >> Weight Files (.mem)
+     [OK] conv1_weights.mem (from verilog/mem)
+     [OK] conv1_biases.mem (from verilog/mem)
+     [OK] conv2_weights.mem (from verilog/mem)
+     [OK] conv2_biases.mem (from verilog/mem)
+     [OK] fc1_weights.mem (from verilog/mem)
+     [OK] fc1_biases.mem (from verilog/mem)
+     [OK] fc2_weights.mem (from verilog/mem)
+     [OK] fc2_biases.mem (from verilog/mem)
+     [OK] sigmoid_lut.mem (from verilog/mem)
+
+  >> Testbench Files
+     [OK] tb/tb_cnn_fpga.v
+     [OK] tb/tb_cnn_zedboard.v
+     [OK] tb/tb_cnn_zybo.v
+
+  >> Test Pixel Data
+     Found 40 test pixel files
+     [OK] All required files verified. Exiting (--list-files).

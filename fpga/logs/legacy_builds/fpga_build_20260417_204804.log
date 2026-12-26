@@ -1,0 +1,10 @@
+     Working directory: /home/z/my-project/download/verilog_sim
+     FPGA directory:    /home/z/my-project/download/verilog_sim/fpga
+     Build directory:   /home/z/my-project/download/verilog_sim/fpga_build
+
+======================================================================
+  STEP 1: Vivado Path Configuration
+======================================================================
+     [ERROR] Directory not found: 1
+     [ERROR] Directory not found: 1
+     [ERROR] User cancelled.
