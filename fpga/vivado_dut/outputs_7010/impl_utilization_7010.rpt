@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sat Dec 26 13:17:08 2026
+| Host         : omarchy running 64-bit Arch Linux
+| Command      : report_utilization -hierarchical -file /home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/outputs_7010/impl_utilization_7010.rpt
+| Design       : cnn_top_industrial_7010_ddr
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+|             Instance            |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+| cnn_top_industrial_7010_ddr     |         (top) |       1317 |       1317 |       0 |    0 | 1174 |     38 |      0 |          7 |
+|   (cnn_top_industrial_7010_ddr) |         (top) |        897 |        897 |       0 |    0 | 1174 |      0 |      0 |          7 |
+|   conv1_out_inst                | conv1_out_mem |        153 |        153 |       0 |    0 |    0 |     16 |      0 |          0 |
+|   conv2_out_inst                | conv2_out_mem |        153 |        153 |       0 |    0 |    0 |      8 |      0 |          0 |
+|   input_buf_inst                | input_buf_mem |         51 |         51 |       0 |    0 |    0 |      8 |      0 |          0 |
++---------------------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

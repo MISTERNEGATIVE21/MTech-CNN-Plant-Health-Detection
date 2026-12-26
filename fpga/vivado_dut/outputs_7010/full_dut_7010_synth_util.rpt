@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sat Dec 26 13:16:03 2026
+| Host         : omarchy running 64-bit Arch Linux
+| Command      : report_utilization -hierarchical -file /home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/outputs_7010/full_dut_7010_synth_util.rpt
+| Design       : cnn_top_industrial
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+|        Instance        |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+| cnn_top_industrial     |         (top) |       1434 |       1434 |       0 |    0 | 1843 |    102 |      0 |          7 |
+|   (cnn_top_industrial) |         (top) |        948 |        948 |       0 |    0 | 1841 |      0 |      0 |          7 |
+|   conv1_out_inst       | conv1_out_mem |        154 |        154 |       0 |    0 |    0 |     16 |      0 |          0 |
+|   conv2_out_inst       | conv2_out_mem |        165 |        165 |       0 |    0 |    0 |      8 |      0 |          0 |
+|   input_buf_inst       | input_buf_mem |         64 |         64 |       0 |    0 |    0 |      8 |      0 |          0 |
+|   pool1_out_inst       | pool1_out_mem |         57 |         57 |       0 |    0 |    0 |      4 |      0 |          0 |
++------------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+
+

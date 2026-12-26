@@ -1,0 +1,776 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 05-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Dec 26 13:15:33 2026
+# Process ID         : 1565715
+# Current directory  : /home/mister/.gemini/antigravity-cli/brain/3b6f7a68-4b76-4c67-ad31-98cf82eed1c6/scratch/vivado_7010_full
+# Command line       : vivado -mode batch -nojournal -log /home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/outputs_7010/full_dut_7010_vivado.log -source /home/mister/.gemini/antigravity-cli/brain/3b6f7a68-4b76-4c67-ad31-98cf82eed1c6/scratch/vivado_7010_full/try_7010.tcl
+# Log file           : /home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/outputs_7010/full_dut_7010_vivado.log
+# Journal file       : 
+# Running On         : omarchy
+# Platform           : Arch
+# Operating System   : Arch Linux
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-12700H
+# CPU Frequency      : 2138.515 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16444 MB
+# Swap memory        : 33623 MB
+# Total Virtual      : 50067 MB
+# Available Virtual  : 36445 MB
+#-----------------------------------------------------------
+source /home/mister/.gemini/antigravity-cli/brain/3b6f7a68-4b76-4c67-ad31-98cf82eed1c6/scratch/vivado_7010_full/try_7010.tcl
+# set part "xc7z010clg400-1"
+# set top  "cnn_top_industrial"
+# read_verilog [list     "/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v"     "/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v"     "/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/fc1_weight_rom_fpga.v" ]
+# read_mem [glob -nocomplain "/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/sim/weights/mem/*.mem"]
+# synth_design -top $top -part $part -mode out_of_context
+Command: synth_design -top cnn_top_industrial -part xc7z010clg400-1 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z010'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1565856
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2205.109 ; gain = 466.770 ; free physical = 331 ; free virtual = 33765
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'cnn_top_industrial' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:17]
+INFO: [Synth 8-3876] $readmem data file 'conv1_weights.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:110]
+INFO: [Synth 8-3876] $readmem data file 'conv1_biases.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:111]
+INFO: [Synth 8-3876] $readmem data file 'conv2_weights.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:112]
+INFO: [Synth 8-3876] $readmem data file 'conv2_biases.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:113]
+INFO: [Synth 8-3876] $readmem data file 'fc1_biases.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:114]
+INFO: [Synth 8-3876] $readmem data file 'fc2_weights.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:115]
+INFO: [Synth 8-3876] $readmem data file 'fc2_biases.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:116]
+INFO: [Synth 8-6157] synthesizing module 'fc1_weight_rom_industrial' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/fc1_weight_rom_fpga.v:7]
+INFO: [Synth 8-3876] $readmem data file 'fc1_weights.mem' is read successfully [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/fc1_weight_rom_fpga.v:15]
+INFO: [Synth 8-6155] done synthesizing module 'fc1_weight_rom_industrial' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/fc1_weight_rom_fpga.v:7]
+INFO: [Synth 8-6157] synthesizing module 'input_buf_mem' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:14]
+INFO: [Synth 8-6155] done synthesizing module 'input_buf_mem' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:14]
+INFO: [Synth 8-6157] synthesizing module 'conv1_out_mem' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:34]
+INFO: [Synth 8-6155] done synthesizing module 'conv1_out_mem' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:34]
+INFO: [Synth 8-6157] synthesizing module 'pool1_out_mem' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:81]
+INFO: [Synth 8-6155] done synthesizing module 'pool1_out_mem' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:81]
+INFO: [Synth 8-6157] synthesizing module 'conv2_out_mem' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:101]
+INFO: [Synth 8-6155] done synthesizing module 'conv2_out_mem' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:101]
+INFO: [Synth 8-6157] synthesizing module 'pool2_out_mem' [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:147]
+INFO: [Synth 8-6155] done synthesizing module 'pool2_out_mem' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_memories_fpga.v:147]
+INFO: [Synth 8-6155] done synthesizing module 'cnn_top_industrial' (0#1) [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:17]
+WARNING: [Synth 8-6014] Unused sequential element shifted_reg was removed.  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:319]
+WARNING: [Synth 8-7137] Register oc_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:300]
+WARNING: [Synth 8-7137] Register oh_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:300]
+WARNING: [Synth 8-7137] Register ow_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:300]
+WARNING: [Synth 8-7137] Register ic_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:301]
+WARNING: [Synth 8-7137] Register kh_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:301]
+WARNING: [Synth 8-7137] Register kw_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:301]
+WARNING: [Synth 8-7137] Register pool_ch_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:184]
+WARNING: [Synth 8-7137] Register pool_oh_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:184]
+WARNING: [Synth 8-7137] Register pool_ow_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:184]
+WARNING: [Synth 8-7137] Register fc_n_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:120]
+WARNING: [Synth 8-7137] Register fc_i_cnt_reg in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:120]
+WARNING: [Synth 8-7137] Register fc1_out_reg[0] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[1] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[2] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[3] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[4] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[5] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[6] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[7] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[8] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[9] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[10] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[11] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[12] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[13] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[14] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[15] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[16] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[17] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[18] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[19] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[20] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[21] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[22] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[23] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[24] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[25] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[26] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[27] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[28] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[29] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[30] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[31] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[32] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[33] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[34] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[35] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[36] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[37] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[38] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[39] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[40] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[41] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[42] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[43] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[44] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[45] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[46] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[47] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[48] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[49] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[50] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[51] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[52] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[53] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[54] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[55] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[56] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[57] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[58] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[59] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[60] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[61] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[62] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc1_out_reg[63] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:411]
+WARNING: [Synth 8-7137] Register fc2_out_reg[0] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:433]
+WARNING: [Synth 8-7137] Register fc2_out_reg[1] in module cnn_top_industrial has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/cnn_top_industrial_fpga.v:433]
+WARNING: [Synth 8-7129] Port rd_addr0[5] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr0[0] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr1[5] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr1[0] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr2[5] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr2[0] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr3[5] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr3[0] in module conv2_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr0[6] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr0[0] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr1[6] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr1[0] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr2[6] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr2[0] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr3[6] in module conv1_out_mem is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rd_addr3[0] in module conv1_out_mem is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2475.227 ; gain = 736.887 ; free physical = 388 ; free virtual = 33522
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2475.227 ; gain = 736.887 ; free physical = 402 ; free virtual = 33536
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2475.227 ; gain = 736.887 ; free physical = 401 ; free virtual = 33536
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:09 . Memory (MB): peak = 2557.805 ; gain = 819.465 ; free physical = 419 ; free virtual = 33470
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 6     
+	   2 Input   15 Bit       Adders := 2     
+	   2 Input   14 Bit       Adders := 2     
+	   2 Input   13 Bit       Adders := 1     
+	   2 Input   12 Bit       Adders := 3     
+	   2 Input    7 Bit       Adders := 3     
+	   2 Input    6 Bit       Adders := 3     
+	   2 Input    5 Bit       Adders := 3     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 2     
++---Registers : 
+	               32 Bit    Registers := 5     
+	               16 Bit    Registers := 75    
+	               13 Bit    Registers := 1     
+	                8 Bit    Registers := 2     
+	                6 Bit    Registers := 2     
+	                5 Bit    Registers := 3     
+	                4 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---RAMs : 
+	             192K Bit	(12288 X 16 bit)          RAMs := 1     
+	             128K Bit	(8192 X 16 bit)          RAMs := 5     
+	              64K Bit	(4096 X 16 bit)          RAMs := 5     
++---ROMs : 
+	                    ROMs := 1     
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 10    
+	   3 Input   16 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 16    
+	   9 Input   16 Bit        Muxes := 1     
+	  17 Input   16 Bit        Muxes := 1     
+	  10 Input   13 Bit        Muxes := 1     
+	   2 Input   13 Bit        Muxes := 2     
+	  10 Input    6 Bit        Muxes := 3     
+	   2 Input    6 Bit        Muxes := 5     
+	  10 Input    5 Bit        Muxes := 3     
+	   2 Input    5 Bit        Muxes := 4     
+	  10 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 2     
+	  10 Input    2 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 2     
+	   4 Input    1 Bit        Muxes := 8     
+	   2 Input    1 Bit        Muxes := 74    
+	  10 Input    1 Bit        Muxes := 70    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP mac_acc, operation Mode is: (C or 0)+A*B.
+DSP Report: operator conv1_mac_sum is absorbed into DSP mac_acc.
+DSP Report: operator conv1_mac_sum0 is absorbed into DSP mac_acc.
+DSP Report: Generating DSP mac_acc, operation Mode is: (C or 0)+A*B.
+DSP Report: operator conv2_mac_sum is absorbed into DSP mac_acc.
+DSP Report: operator conv2_mac_sum0 is absorbed into DSP mac_acc.
+DSP Report: Generating DSP mac_acc0, operation Mode is: C+A*B.
+DSP Report: operator mac_acc0 is absorbed into DSP mac_acc0.
+DSP Report: operator mac_acc1 is absorbed into DSP mac_acc0.
+DSP Report: Generating DSP mac_acc0, operation Mode is: C+A*B.
+DSP Report: operator mac_acc0 is absorbed into DSP mac_acc0.
+DSP Report: operator mac_acc1 is absorbed into DSP mac_acc0.
+DSP Report: Generating DSP p_1_out, operation Mode is: C+A*B.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: operator p_0_out is absorbed into DSP p_1_out.
+DSP Report: Generating DSP conv1_mac_sum, operation Mode is: C+A*B.
+DSP Report: operator conv1_mac_sum is absorbed into DSP conv1_mac_sum.
+DSP Report: operator conv1_mac_sum0 is absorbed into DSP conv1_mac_sum.
+DSP Report: Generating DSP conv2_mac_sum, operation Mode is: C+A*B.
+DSP Report: operator conv2_mac_sum is absorbed into DSP conv2_mac_sum.
+DSP Report: operator conv2_mac_sum0 is absorbed into DSP conv2_mac_sum.
+INFO: [Synth 8-5784] Optimized 1 bits of RAM "pool1_out_inst/ram_reg" due to constant propagation. Old ram width 16 bits, new ram width 15 bits.
+INFO: [Synth 8-5784] Optimized 1 bits of RAM "pool2_out_inst/ram_reg" due to constant propagation. Old ram width 16 bits, new ram width 15 bits.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:17 . Memory (MB): peak = 2736.883 ; gain = 998.543 ; free physical = 803 ; free virtual = 33258
+---------------------------------------------------------------------------------
+ Sort Area is  mac_acc0_5 : 0 0 : 921 921 : Used 1 time 0
+ Sort Area is  mac_acc_2 : 0 0 : 781 781 : Used 1 time 0
+ Sort Area is  mac_acc_4 : 0 0 : 781 781 : Used 1 time 0
+ Sort Area is  conv1_mac_sum_8 : 0 0 : 749 749 : Used 1 time 0
+ Sort Area is  conv2_mac_sum_9 : 0 0 : 749 749 : Used 1 time 0
+ Sort Area is  mac_acc0_0 : 0 0 : 749 749 : Used 1 time 0
+ Sort Area is  p_1_out_7 : 0 0 : 749 749 : Used 1 time 0
+WARNING: [Synth 8-5835] Resources of type BRAM have been overutilized. Used = 204, Available = 120. Will try to implement using LUT-RAM. 
+ DSP resource Status: mac_acc_4 0 781 781: Used 1 time : Accepted (3 < 80) uniquify 0 
+ DSP resource Status: mac_acc_2 0 781 781: Used 1 time : Accepted (2 < 80) uniquify 0 
+ DSP resource Status: mac_acc0_5 0 921 921: Used 1 time : Accepted (1 < 80) uniquify 0 
+ DSP resource Status: mac_acc0_0 0 749 749: Used 1 time : Accepted (6 < 80) uniquify 0 
+ DSP resource Status: p_1_out_7 0 749 749: Used 1 time : Accepted (7 < 80) uniquify 0 
+ DSP resource Status: conv1_mac_sum_8 0 749 749: Used 1 time : Accepted (4 < 80) uniquify 0 
+ DSP resource Status: conv2_mac_sum_9 0 749 749: Used 1 time : Accepted (5 < 80) uniquify 0 
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++--------------------------+---------------+---------------+----------------+
+|Module Name               | RTL Object    | Depth x Width | Implemented As | 
++--------------------------+---------------+---------------+----------------+
+|fc1_weight_rom_industrial | dout_reg      | 262144x8      | Block RAM      | 
+|cnn_top_industrial        | conv1_weights | 256x7         | LUT            | 
+|cnn_top_industrial        | conv2_weights | 2048x7        | LUT            | 
+|cnn_top_industrial        | fc1_biases    | 64x5          | LUT            | 
+|cnn_top_industrial        | fc2_weights   | 128x7         | LUT            | 
+|cnn_top_industrial        | fc2_weights   | 4096x7        | LUT            | 
+|cnn_top_industrial        | p_0_out       | 256x7         | LUT            | 
+|cnn_top_industrial        | p_0_out       | 2048x7        | LUT            | 
+|cnn_top_industrial        | p_0_out       | 64x5          | LUT            | 
+|cnn_top_industrial        | p_0_out       | 128x7         | LUT            | 
+|cnn_top_industrial        | p_0_out       | 4096x7        | LUT            | 
++--------------------------+---------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++-------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name        | RTL Object               | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|cnn_top_industrial | input_buf_inst/ram_reg   | 12 K x 16(READ_FIRST)  | W |   | 12 K x 16(WRITE_FIRST) |   | R | Port A and B     | 0      | 8      | 
+|cnn_top_industrial | conv1_out_inst/bank0_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv1_out_inst/bank1_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv1_out_inst/bank2_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv1_out_inst/bank3_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | pool1_out_inst/ram_reg   | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv2_out_inst/bank0_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | conv2_out_inst/bank1_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | conv2_out_inst/bank2_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | conv2_out_inst/bank3_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | pool2_out_inst/ram_reg   | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
++-------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|cnn_top_industrial | (C or 0)+A*B | 16     | 7      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | (C or 0)+A*B | 16     | 7      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B        | 16     | 8      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B        | 16     | 7      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B        | 16     | 7      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B        | 16     | 7      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B        | 16     | 7      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
++-------------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 532 ; free virtual = 33017
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++-------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name        | RTL Object               | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|cnn_top_industrial | input_buf_inst/ram_reg   | 12 K x 16(READ_FIRST)  | W |   | 12 K x 16(WRITE_FIRST) |   | R | Port A and B     | 0      | 8      | 
+|cnn_top_industrial | conv1_out_inst/bank0_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv1_out_inst/bank1_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv1_out_inst/bank2_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv1_out_inst/bank3_reg | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | pool1_out_inst/ram_reg   | 8 K x 16(READ_FIRST)   | W |   | 8 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 
+|cnn_top_industrial | conv2_out_inst/bank0_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | conv2_out_inst/bank1_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | conv2_out_inst/bank2_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | conv2_out_inst/bank3_reg | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|cnn_top_industrial | pool2_out_inst/ram_reg   | 4 K x 16(READ_FIRST)   | W |   | 4 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
++-------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_1_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_3_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_5_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance fc1_rom_inst/dout_reg_7_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance input_buf_inst/ram_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank0_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank0_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank0_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank0_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank1_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank1_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank1_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank1_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank2_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank2_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank2_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank2_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank3_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank3_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank3_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv1_out_inst/bank3_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance pool1_out_inst/ram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance pool1_out_inst/ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance pool1_out_inst/ram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance pool1_out_inst/ram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank0_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank0_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank1_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank1_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank2_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank2_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank3_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_out_inst/bank3_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance pool2_out_inst/ram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance pool2_out_inst/ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 507 ; free virtual = 33038
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|cnn_top_industrial | Dynamic     | -      | -      | -      | -      | 32     | -    | -    | -    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | Dynamic     | -      | -      | -      | -      | 32     | -    | -    | -    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B       | 15     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B       | 15     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A'*B      | 15     | 18     | 48     | -      | 32     | 1    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|cnn_top_industrial | C+A*B       | 15     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |   120|
+|2     |DSP48E1  |     7|
+|3     |LUT1     |    86|
+|4     |LUT2     |   291|
+|5     |LUT3     |    87|
+|6     |LUT4     |   129|
+|7     |LUT5     |   228|
+|8     |LUT6     |   765|
+|9     |MUXF7    |   199|
+|10    |MUXF8    |    82|
+|11    |RAMB36E1 |   102|
+|12    |FDCE     |   102|
+|13    |FDRE     |   781|
+|14    |FDSE     |   960|
++------+---------+------+
+
+Report Instance Areas: 
++------+-----------------+--------------------------+------+
+|      |Instance         |Module                    |Cells |
++------+-----------------+--------------------------+------+
+|1     |top              |                          |  3939|
+|2     |  conv1_out_inst |conv1_out_mem             |   230|
+|3     |  conv2_out_inst |conv2_out_mem             |   239|
+|4     |  fc1_rom_inst   |fc1_weight_rom_industrial |    81|
+|5     |  input_buf_inst |input_buf_mem             |    85|
+|6     |  pool1_out_inst |pool1_out_mem             |    75|
+|7     |  pool2_out_inst |pool2_out_mem             |    41|
++------+-----------------+--------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32959
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 95 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.156 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32958
+Synthesis Optimization Complete : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 2952.164 ; gain = 1213.816 ; free physical = 439 ; free virtual = 32958
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2952.164 ; gain = 0.000 ; free physical = 594 ; free virtual = 33115
+INFO: [Netlist 29-17] Analyzing 510 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'cnn_top_industrial' is not ideal for floorplanning, since the cellview 'cnn_top_industrial' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 38 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2992.176 ; gain = 0.000 ; free physical = 603 ; free virtual = 33121
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: d14f6252
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+106 Infos, 96 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:29 ; elapsed = 00:00:27 . Memory (MB): peak = 2992.211 ; gain = 1284.688 ; free physical = 602 ; free virtual = 33120
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2537.689; main = 2392.842; forked = 343.342
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3993.742; main = 2992.180; forked = 1041.582
+# create_clock -name clk -period 40.000 [get_ports clk]
+# report_utilization -hierarchical -file "/home/mister/Downloads/MTech-CNN-Plant-Health-Detection/fpga/vivado_dut/outputs_7010/full_dut_7010_synth_util.rpt"
+# puts "=== ATTEMPTING OPT & PLACE ON XC7Z010 ==="
+=== ATTEMPTING OPT & PLACE ON XC7Z010 ===
+# if {[catch {
+#     opt_design
+#     place_design
+# } err]} {
+#     puts "PLACE_7010_RESULT: FAILED_AS_EXPECTED -> $err"
+# } else {
+#     puts "PLACE_7010_RESULT: SUCCEEDED"
+# }
+Command: opt_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z010'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:00.51 ; elapsed = 00:00:00.25 . Memory (MB): peak = 3056.207 ; gain = 63.996 ; free physical = 597 ; free virtual = 33106
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3056.207 ; gain = 0.000 ; free physical = 753 ; free virtual = 33160
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+Phase 1 Initialization | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+Phase 2 Timer Update And Timing Data Collection | Checksum: 16b99c610
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 1 inverters resulting in an inversion of 56 pins
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1678d8bd8
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 709 ; free virtual = 33118
+Retarget | Checksum: 1678d8bd8
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 24 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 1b010d208
+
+Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 709 ; free virtual = 33118
+Constant propagation | Checksum: 1b010d208
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 709 ; free virtual = 33118
+Phase 5 Sweep | Checksum: 18bd67466
+
+Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3095.207 ; gain = 0.000 ; free physical = 709 ; free virtual = 33118
+Sweep | Checksum: 18bd67466
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 18bd67466
+
+Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 709 ; free virtual = 33118
+BUFG optimization | Checksum: 18bd67466
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 18bd67466
+
+Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 709 ; free virtual = 33118
+Shift Register Optimization | Checksum: 18bd67466
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 18bd67466
+
+Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.13 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 709 ; free virtual = 33118
+Post Processing Netlist | Checksum: 18bd67466
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1f139d9bc
+
+Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 710 ; free virtual = 33119
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3127.223 ; gain = 0.000 ; free physical = 710 ; free virtual = 33119
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1f139d9bc
+
+Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 710 ; free virtual = 33119
+Phase 9 Finalization | Checksum: 1f139d9bc
+
+Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 710 ; free virtual = 33119
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |              24  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1f139d9bc
+
+Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3127.223 ; gain = 32.016 ; free physical = 710 ; free virtual = 33119
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 102 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 16 newly gated: 0 Total Ports: 204
+Ending PowerOpt Patch Enables Task | Checksum: 1cd28a346
+
+Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3335.312 ; gain = 0.000 ; free physical = 616 ; free virtual = 33019
+Ending Power Optimization Task | Checksum: 1cd28a346
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 3335.312 ; gain = 208.090 ; free physical = 616 ; free virtual = 33019
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 1cd28a346
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3335.312 ; gain = 0.000 ; free physical = 616 ; free virtual = 33019
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3335.312 ; gain = 0.000 ; free physical = 616 ; free virtual = 33019
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+26 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 3335.312 ; gain = 343.102 ; free physical = 616 ; free virtual = 33019
+Command: place_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z010'
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+ERROR: [DRC UTLZ-1] Resource utilization: RAMB18 and RAMB36/FIFO over-utilized in Top Level Design (This design requires more RAMB18 and RAMB36/FIFO cells than are available in the target device. This design requires 204 of such cell types but only 120 compatible sites are available in the target device. Please analyze your synthesis results and constraints to ensure the design is mapped to Xilinx primitives as expected. If so, please consider targeting a larger device.)
+ERROR: [DRC UTLZ-1] Resource utilization: RAMB36/FIFO over-utilized in Top Level Design (This design requires more RAMB36/FIFO cells than are available in the target device. This design requires 102 of such cell types but only 60 compatible sites are available in the target device. Please analyze your synthesis results and constraints to ensure the design is mapped to Xilinx primitives as expected. If so, please consider targeting a larger device.)
+ERROR: [DRC UTLZ-1] Resource utilization: RAMB36E1 over-utilized in Top Level Design (This design requires more RAMB36E1 cells than are available in the target device. This design requires 102 of such cell types but only 60 compatible sites are available in the target device. Please analyze your synthesis results and constraints to ensure the design is mapped to Xilinx primitives as expected. If so, please consider targeting a larger device.)
+INFO: [Vivado_Tcl 4-198] DRC finished with 3 Errors, 21 Warnings
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+ERROR: [Vivado_Tcl 4-23] Error(s) found during DRC. Placer not run.
+32 Infos, 2 Warnings, 0 Critical Warnings and 4 Errors encountered.
+place_design failed
+PLACE_7010_RESULT: FAILED_AS_EXPECTED -> ERROR: [Common 17-39] 'place_design' failed due to earlier errors.
+
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 26 13:16:12 2026...

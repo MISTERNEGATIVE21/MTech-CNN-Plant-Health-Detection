@@ -74,10 +74,12 @@ flowchart LR
 | **Synopsys VCS & Cadence Xcelium** | `cnn_top_industrial.v` | **2/2 tests, 100% bit-level scoreboard match** (`622/325`, `-1115/1003`) | [`sim/industrial_tb/logs/`](sim/industrial_tb/logs/) |
 | **Zybo Z10 FPGA Testbench** | `cnn_zybo_z10_top.v` | **3/4 (75.0%)** full inference log + idle LED test pass | [`fpga/logs/zybo_sim_log.txt`](fpga/logs/zybo_sim_log.txt) |
 | **Vivado 2026.1 ZedBoard (`xc7z020`)** | `cnn_top_industrial.v` (4-bank BRAM36) | **4/4 xsim PASS** · **1,480 LUTs, 1,739 FFs, 102/140 BRAM36, 7 DSPs** · **WNS +3.479 ns @ 25 MHz** · **0.149 W** · **1.8 MB `.bit`** | [`fpga/vivado_dut/`](fpga/vivado_dut/) |
+| **Vivado 2026.1 Zybo Z10 (`xc7z010`)** | `cnn_top_industrial_7010_ddr.v` | Full ROM overflows (`102/60 BRAM36`) · DDR3-stream FC1: **38/60 BRAM36, 1,317 LUTs, 1,174 FFs, 7 DSPs, WNS +2.854 ns, 0.122 W** | [`fpga/vivado_dut/outputs_7010/`](fpga/vivado_dut/outputs_7010/) |
 
 <p align="center">
-  <img src="fpga/vivado_dut/outputs/rtl_synthesized_schematic.png" width="49%" alt="Vivado Synthesized RTL Schematic" />
-  <img src="fpga/vivado_dut/outputs/rtl_synthesized_placement.png" width="49%" alt="Vivado Post-Route Zynq-7020 Placement Map" />
+  <img src="fpga/vivado_dut/outputs/rtl_synthesized_schematic.png" width="32%" alt="Vivado Synthesized RTL Schematic" />
+  <img src="fpga/vivado_dut/outputs/rtl_synthesized_placement.png" width="32%" alt="Vivado Post-Route ZedBoard 7020 Placement Map" />
+  <img src="fpga/vivado_dut/outputs_7010/rtl_synthesized_placement_7010.png" width="32%" alt="Vivado Post-Route Zybo Z10 7010 Placement Map" />
 </p>
 
 See [`verification/README.md`](verification/README.md) for the full 59-bin breakdown, unseen random-image & weight-perturbation compute proofs, and transparent audit notes (`c_rom_oor` 18-bit truncation, `conv2.clamp_saturate_high` reachability, and Verilator 5.054 script fixes).

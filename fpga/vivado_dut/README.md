@@ -92,3 +92,22 @@ vivado -mode batch -nojournal -log outputs/vivado_build.log -source build_zedboa
 | `led_status` | `T22` | `LVCMOS33` | `LD0` — heartbeat (faster while busy) |
 | `led_result[3:0]` | `T21,U22,U21,V22` | `LVCMOS33` | `LD1` Unhealthy, `LD2` Healthy, `LD3` Done, `LD4` Frame Ready |
 | `led_conf[3:0]` | `W22,U19,U14,V14` | `LVCMOS33` | `LD5–LD8` — `|score_0 - score_1|` confidence bar |
+
+---
+
+## Zybo Z10 (`xc7z010clg400-1`, Zynq-7010) Placement & Comparison (`outputs_7010/`)
+
+Full on-chip BRAM fails placement on Zynq-7010 because `fc1_weight_rom` alone needs `64` `RAMB36E1` blocks (`262 KB`) and total design needs **`102 / 60` `RAMB36E1` (`170%`, DRC `UTLZ-1`)**. Externalizing only `fc1_rom_addr/dout` for PS DDR3 streaming (`cnn_top_industrial_7010_ddr.v`) keeps **all 5 activation BRAMs on-chip** and routes cleanly with zero errors:
+
+<p align="center">
+  <img src="outputs_7010/rtl_synthesized_placement_7010.png" width="88%" alt="Vivado 2026.1 Post-Route Zynq-7010 Placement Map" />
+</p>
+
+| Metric | **Zybo Z10 (`xc7z010`)** *(DDR3-stream FC1)* | **ZedBoard (`xc7z020`)** *(100% On-Chip BRAM)* |
+| --- | ---: | ---: |
+| **Full on-chip ROM fit?** | **NO** (`102/60` BRAM36, `UTLZ-1`) | **YES** (`102/140` BRAM36) |
+| **LUTs / FFs** | `1,317` (`7.5%`) / `1,174` (`3.3%`) | `1,480` (`2.8%`) / `1,739` (`1.6%`) |
+| **BRAM36 / DSP48** | **`38 / 60`** (`63.3%`) / `7 / 80` (`8.8%`) | **`102 / 140`** (`72.9%`) / `7 / 220` (`3.2%`) |
+| **Timing @ `25 MHz`** | **`WNS = +2.854 ns`**, `WHS = +0.168 ns` (MET) | **`WNS = +3.479 ns`**, `WHS = +0.082 ns` (MET) |
+| **On-Chip Power** | **`0.122 W`** (`30 mW` dynamic) | **`0.149 W`** (`37 mW` dynamic) |
+| **Routing Status** | `2,583 / 2,583` (`0` errors) | `3,446 / 3,446` (`0` errors) |
