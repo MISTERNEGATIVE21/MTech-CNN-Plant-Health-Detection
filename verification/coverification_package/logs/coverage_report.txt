@@ -1,0 +1,37 @@
+====================================================================
+VERILATOR CODE COVERAGE SUMMARY  (source: logs/coverage.dat)
+====================================================================
+v_branch   :    175 /    186 points covered =  94.09%
+v_line     :    130 /    164 points covered =  79.27%
+v_user     :      7 /      8 points covered =  87.50%
+TOTAL      :    312 /    358 points covered =  87.15%
+
+--------------------------------------------------------------------
+LINE COVERAGE PER FILE
+--------------------------------------------------------------------
+  cnn_memories.v                                          10 /    10 = 100.00%
+  cnn_top_industrial.v                                    44 /    45 =  97.78%
+  fc1_weight_rom_industrial.v                              2 /     2 = 100.00%
+  cnn_top_industrial_sva.sv                               12 /    41 =  29.27%
+  tb_cnn_top_coverification.sv                            62 /    66 =  93.94%
+
+--------------------------------------------------------------------
+UNCOVERED SOURCE LINES (design files only)
+--------------------------------------------------------------------
+  ../../../rtl/industrial_rolled/cnn_top_industrial.v:
+    1 uncovered lines: 465
+  cnn_top_industrial_sva.sv:
+    29 uncovered lines: 78, 93, 100, 107, 114, 121, 129, 136, 146, 153, 161, 168, 176, 183, 190, 197, 210, 220, 230, 244, 252, 264, 269, 274, 279, 286, 292, 297, 302
+
+--------------------------------------------------------------------
+SVA USER COVERAGE (cover property hits)
+--------------------------------------------------------------------
+  cnn_top_industrial_sva.sv      line  267  hits=4          COVERED
+  cnn_top_industrial_sva.sv      line  272  hits=4          COVERED
+  cnn_top_industrial_sva.sv      line  277  hits=2          COVERED
+  cnn_top_industrial_sva.sv      line  284  hits=4          COVERED
+  cnn_top_industrial_sva.sv      line  290  hits=4          COVERED
+  cnn_top_industrial_sva.sv      line  295  hits=2          COVERED
+  cnn_top_industrial_sva.sv      line  300  hits=2          COVERED
+  cnn_top_industrial_sva.sv      line  305  hits=0          NOT-COVERED
+====================================================================

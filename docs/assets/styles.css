@@ -362,3 +362,90 @@ footer {
   font-size: 0.86rem;
   text-align: center;
 }
+
+/* Verification explorer additions */
+.gallery-card img.contain-img {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 0.4rem;
+}
+.verif-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.vbar-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 78px;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-size: 0.86rem;
+}
+.vbar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.vbar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.cm-matrix {
+  display: grid;
+  grid-template-columns: 95px 1fr 1fr;
+  gap: 0.45rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+.cm-head {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+}
+.cm-box {
+  border-radius: 10px;
+  padding: 0.9rem 0.6rem;
+  border: 1px solid var(--border);
+}
+.cm-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.cm-box span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.cm-ok { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); }
+.cm-warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }
+.cm-bad { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); }
+.badge-ok, .badge-warn, .badge-info {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-ok { background: rgba(52, 211, 153, 0.16); color: var(--accent-2); }
+.badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--accent-3); }
+.badge-info { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+.audit-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.audit-list li strong { color: var(--text); }
+.audit-list li span { color: var(--text-muted); }

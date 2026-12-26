@@ -1,0 +1,51 @@
+//============================================================================
+// bind_cnn_checker.sv - Binds the SVA checker / coverage module into the
+//                       DUT scope so assertions and cover properties can
+//                       reference every internal cnn_top_industrial signal.
+//============================================================================
+
+bind cnn_top_industrial cnn_checker u_cnn_chk (
+    .clk              (clk),
+    .rst_n            (rst_n),
+    .start            (start),
+    .done             (done),
+    .pixel_we         (pixel_we),
+    .pixel_addr_in    (pixel_addr_in),
+    .state            (state),
+    .oc_cnt           (oc_cnt),
+    .ic_cnt           (ic_cnt),
+    .oh_cnt           (oh_cnt),
+    .ow_cnt           (ow_cnt),
+    .kh_cnt           (kh_cnt),
+    .kw_cnt           (kw_cnt),
+    .fc_i_cnt         (fc_i_cnt),
+    .fc_n_cnt         (fc_n_cnt),
+    .pool_ch_cnt      (pool_ch_cnt),
+    .pool_oh_cnt      (pool_oh_cnt),
+    .pool_ow_cnt      (pool_ow_cnt),
+    .mac_acc          (mac_acc),
+    .conv1_out_we     (conv1_out_we),
+    .conv1_out_wr_addr(conv1_out_wr_addr),
+    .conv1_shifted_val(conv1_shifted_val),
+    .conv1_out_rd_data0(conv1_out_rd_data0),
+    .conv1_out_rd_data1(conv1_out_rd_data1),
+    .conv1_out_rd_data2(conv1_out_rd_data2),
+    .conv1_out_rd_data3(conv1_out_rd_data3),
+    .pool1_out_we     (pool1_out_we),
+    .pool1_out_wr_addr(pool1_out_wr_addr),
+    .conv2_out_we     (conv2_out_we),
+    .conv2_out_wr_addr(conv2_out_wr_addr),
+    .conv2_shifted_val(conv2_shifted_val),
+    .conv2_out_rd_data0(conv2_out_rd_data0),
+    .conv2_out_rd_data1(conv2_out_rd_data1),
+    .conv2_out_rd_data2(conv2_out_rd_data2),
+    .conv2_out_rd_data3(conv2_out_rd_data3),
+    .pool2_out_we     (pool2_out_we),
+    .pool2_out_wr_addr(pool2_out_wr_addr),
+    .pool2_out_rd_data(pool2_out_rd_data),
+    .fc1_rom_addr     (fc1_rom_addr),
+    .fc1_rom_dout     (fc1_rom_dout),
+    .class_out        (class_out),
+    .score_0          (score_0),
+    .score_1          (score_1)
+);

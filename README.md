@@ -7,13 +7,14 @@
 **Author:** Rajarshi Mondal (`MT24MVD018`) &nbsp;|&nbsp; **Supervisor:** Prof. Sanjay B. Dhok &nbsp;|&nbsp; **Year:** 2026
 
 [![Verilog RTL](https://img.shields.io/badge/RTL-Verilog--2001%20%2F%20SV-1f4e79?style=flat-square)](rtl/)
+[![Verilator 5.054](https://img.shields.io/badge/Verification-Verilator%205.054%20%7C%20100%25%20L%2FB%2FE-16a34a?style=flat-square)](verification/)
 [![FPGA](https://img.shields.io/badge/FPGA-ZedBoard%20%7C%20Zybo%20Z10-2e74b5?style=flat-square)](fpga/)
 [![ASIC Multi-PDK](https://img.shields.io/badge/ASIC-7%20PDKs%20(7nm--180nm)-0f766e?style=flat-square)](asic/)
 [![Edge AI](https://img.shields.io/badge/Edge%20AI-Arduino%20UNO%20Q%20%7C%20LiteRT-b45309?style=flat-square)](edge_ai_uno_q/)
 [![GitHub Pages](https://img.shields.io/badge/Website-Live%20Showcase-2563eb?style=flat-square)](https://misternegative21.github.io/MTech-CNN-Plant-Health-Accelerator/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
-[**Interactive Project Website**](https://misternegative21.github.io/MTech-CNN-Plant-Health-Accelerator/) &bull; [**Final Thesis PDF**](docs/thesis/Rajarshi_Mondal_MT24MVD018_final.pdf) &bull; [**Presentation Slides**](docs/presentations/Rajarshi_Mondal_MT24MVD18.pdf) &bull; [**Multi-PDK Report**](docs/reports/multi_pdk_report.md)
+[**Interactive Project Website**](https://misternegative21.github.io/MTech-CNN-Plant-Health-Accelerator/) &bull; [**DUT & TB Architecture (PDF)**](verification/reports/CNN_DUT_Testbench_Architecture.pdf) &bull; [**SV Verification Suite**](verification/) &bull; [**Final Thesis PDF**](docs/thesis/Rajarshi_Mondal_MT24MVD018_final.pdf) &bull; [**Presentation Slides**](docs/presentations/Rajarshi_Mondal_MT24MVD18.pdf)
 
 </div>
 
@@ -57,15 +58,23 @@ flowchart LR
 
 ## Key Verified Results
 
-### 1. Functional Verification & Accuracy
+### 1. SystemVerilog Verification, Coverage & Functional Accuracy
+
+<p align="center">
+  <img src="docs/assets/img/dut_tb_arch-1.png" width="96%" alt="CNN Plant Health Accelerator DUT & Testbench Architecture" />
+</p>
 
 | Verification Engine | Target RTL / Model | Scope & Result | Report / Log |
 |---|---|---|---|
+| **Verilator 5.054 + Bind SVA (`verify_sim`)** | `cnn_top_industrial.v` | **22/22 PASS** + FSM `4'hF` fault injection · **100% Line (57/57), Branch (64/64), Expr (72/72)** · **84.0% Toggle** · **58/59 (98.3%) Functional** | [`CNN_DUT_Testbench_Architecture.pdf`](verification/reports/CNN_DUT_Testbench_Architecture.pdf) |
+| **Dual-Engine Coverification (VL + IVL)** | `cnn_top_industrial.v` | **4/4 PASS** (incl. all `-32768` stress) · **75,412,092 assertions, 0 failures** | [`Coverification_Signoff_Report.pdf`](verification/reports/Coverification_Signoff_Report_CNN_Plant_Health_Accelerator.pdf) |
 | **Python Q7.8 Reference** | `python_reference_sim_fixed.py` | **8/8 (100%)** on core sample set; bit-exact Q7.8 reference | [`sim/results/python_reference_results.json`](sim/results/python_reference_results.json) |
 | **Verilator vs. Icarus vs. Python** | `cnn_top_vl.v` / `cnn_top.v` | **100% bit-identical scores** across all 3 engines (5/6 = 83.3% accuracy) | [`docs/reports/cross_engine_validation.txt`](docs/reports/cross_engine_validation.txt) |
-| **Verilator Full Benchmark** | `cnn_top_vl.v` | **32/40 (80.0% accuracy)**, **95.0% Unhealthy recall**, **0.826 F1** | [`sim/results/verilator_results_20260524_173104.json`](sim/results/verilator_results_20260524_173104.json) |
+| **Verilator Full Benchmark** | `cnn_top_vl.v` | **32/40 (80.0% accuracy)**, **95.0% Unhealthy recall (19/20)**, **65.0% Healthy spec (13/20)** | [`sim/results/verilator_results_20260524_173104.json`](sim/results/verilator_results_20260524_173104.json) |
 | **Synopsys VCS & Cadence Xcelium** | `cnn_top_industrial.v` | **2/2 tests, 100% bit-level scoreboard match** (`622/325`, `-1115/1003`) | [`sim/industrial_tb/logs/`](sim/industrial_tb/logs/) |
 | **Zybo Z10 FPGA Testbench** | `cnn_zybo_z10_top.v` | **3/4 (75.0%)** full inference log + idle LED test pass | [`fpga/logs/zybo_sim_log.txt`](fpga/logs/zybo_sim_log.txt) |
+
+See [`verification/README.md`](verification/README.md) for the full 59-bin breakdown, unseen random-image & weight-perturbation compute proofs, and transparent audit notes (`c_rom_oor` 18-bit truncation, `conv2.clamp_saturate_high` reachability, and Verilator 5.054 script fixes).
 
 ### 2. OpenROAD Multi-PDK Physical Design (`cnn_asic_top`, 4×4×3 GDSII)
 
@@ -156,9 +165,16 @@ MTech-CNN-Plant-Health-Accelerator/
 │   ├── README.md                # Edge AI setup & Docker guide
 │   ├── src/                     # Flask Web UI, headless camera feed, Tkinter GUI, labels
 │   └── models/                  # 9 Float32 & INT8 .tflite models
+├── verification/
+│   ├── verify_sim/              # Primary SV regression + 43-signal bind SVA + 59-bin coverage
+│   ├── coverification_package/  # Dual-engine (Verilator + Icarus) coverification + fixed cov_summary.py
+│   ├── sv_env/                  # Self-contained SV verification environment (TB + SVA + golden scripts)
+│   ├── test_inputs_and_golden/  # 31 directed + constrained-random stimulus vectors & golden key
+│   └── reports/                 # 4-page Architecture PDF, coverification & sign-off PDFs, PNG diagram
 ├── docs/
 │   ├── index.html               # GitHub Pages interactive project showcase
-│   ├── assets/                  # Website styles, interactive PPA charts JS, & layout PNGs/JPG
+│   ├── assets/                  # Website styles, interactive PPA & verification charts JS, layouts & diagrams
+│   ├── verification/            # Published architecture & verification sign-off PDFs
 │   ├── thesis/                  # Final M.Tech dissertation PDF/DOCX & report generator
 │   ├── presentations/           # Defense & mid-term PPTX/PDF decks
 │   └── reports/                 # Multi-PDK, synthesizable model, cross-engine, & OOM reports
@@ -169,7 +185,16 @@ MTech-CNN-Plant-Health-Accelerator/
 
 ## Quickstart
 
-### 1. Industrial Rolled RTL Simulation (Icarus Verilog)
+### 1. SystemVerilog Verification, SVA & Coverage (Verilator 5+)
+```bash
+# Primary 22-test SV regression + FSM fault injection + coverage merge
+cd verification/verify_sim/sim && bash run_verilator.sh all
+
+# Dual-engine coverification (Icarus Verilog + Verilator)
+cd verification/coverification_package && bash run_coverification.sh
+```
+
+### 2. Industrial Rolled RTL Simulation (Icarus Verilog)
 ```bash
 bash sim/industrial_tb/run_sim_industrial.sh
 ```

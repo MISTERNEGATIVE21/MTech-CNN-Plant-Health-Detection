@@ -272,6 +272,17 @@ function initUI() {
   });
   renderChart("genus_pdk", "area");
 
+  // Verification explorer tabs
+  const verifTabs = document.querySelectorAll("[data-verif]");
+  verifTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      verifTabs.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderVerif(btn.dataset.verif);
+    });
+  });
+  renderVerif("coverage");
+
   // Lightbox gallery
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img");
@@ -291,6 +302,95 @@ function initUI() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") lightbox.classList.remove("open");
   });
+}
+
+function renderVerif(key) {
+  const el = document.getElementById("verif-panel");
+  if (!el) return;
+  if (key === "coverage") {
+    el.innerHTML = `
+      <div class="verif-grid">
+        <div>
+          <h3 style="margin:0 0 0.75rem;font-size:1.02rem;">DUT Code Coverage (Verilator 5.054)</h3>
+          <div class="vbar-row"><span>Line (57/57)</span><div class="vbar-track"><div class="vbar-fill" style="width:100%;background:#34d399;"></div></div><span class="mono" style="text-align:right;font-weight:700;">100.0%</span></div>
+          <div class="vbar-row"><span>Branch (64/64)</span><div class="vbar-track"><div class="vbar-fill" style="width:100%;background:#34d399;"></div></div><span class="mono" style="text-align:right;font-weight:700;">100.0%</span></div>
+          <div class="vbar-row"><span>Expr (72/72)</span><div class="vbar-track"><div class="vbar-fill" style="width:100%;background:#34d399;"></div></div><span class="mono" style="text-align:right;font-weight:700;">100.0%</span></div>
+          <div class="vbar-row"><span>Toggle (3755/4470)</span><div class="vbar-track"><div class="vbar-fill" style="width:84%;background:#f59e0b;"></div></div><span class="mono" style="text-align:right;font-weight:700;">84.0%</span></div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:0.65rem 0 0;">
+            All 715 uncovered toggles are structural (615 ROM constants, 44 memory-port corners, 38 ReLU sign bits, 14 <code>class_out[7:1]</code>, 4 over-provisioned counter MSBs).
+          </p>
+        </div>
+        <div>
+          <h3 style="margin:0 0 0.75rem;font-size:1.02rem;">Functional Coverage (59 SVA cover bins)</h3>
+          <div class="vbar-row"><span>1 Uploaded Leaf</span><div class="vbar-track"><div class="vbar-fill" style="width:72.9%;background:#38bdf8;"></div></div><span class="mono" style="text-align:right;font-weight:700;">43 / 59</span></div>
+          <div class="vbar-row"><span>4 znn Real Photos</span><div class="vbar-track"><div class="vbar-fill" style="width:78%;background:#2dd4bf;"></div></div><span class="mono" style="text-align:right;font-weight:700;">46 / 59</span></div>
+          <div class="vbar-row"><span>Full 22 + Fault Suite</span><div class="vbar-track"><div class="vbar-fill" style="width:98.3%;background:#34d399;"></div></div><span class="mono" style="text-align:right;font-weight:700;">58 / 59</span></div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:0.65rem 0 0;">
+            Single open bin <code>c_lat_long</code> is an intentional latency-regression guard (fires only if inference exceeds 2,340,000 cycles; nominal is exactly 2,339,011 cycles = 46.78 ms @ 50 MHz).
+          </p>
+        </div>
+      </div>
+    `;
+  } else if (key === "confusion") {
+    el.innerHTML = `
+      <div class="verif-grid">
+        <div>
+          <h3 style="margin:0 0 0.3rem;font-size:1.02rem;">40-Image Dataset Confusion Matrix (Q7.8 RTL)</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 0.5rem;">Hardware verification is 100% bit-exact to the Q7.8 model. Model classification performance on <code>sim/test_data/sim_data/</code>:</p>
+          <div class="cm-matrix">
+            <div class="cm-head"></div>
+            <div class="cm-head">Pred: Healthy (0)</div>
+            <div class="cm-head">Pred: Unhealthy (1)</div>
+            <div class="cm-head">True: Healthy</div>
+            <div class="cm-box cm-ok"><strong>13</strong><span>TN (65.0% spec)</span></div>
+            <div class="cm-box cm-bad"><strong>7</strong><span>FP (false alarm)</span></div>
+            <div class="cm-head">True: Unhealthy</div>
+            <div class="cm-box cm-warn"><strong>1</strong><span>FN (missed #8)</span></div>
+            <div class="cm-box cm-ok"><strong>19</strong><span>TP (95.0% recall)</span></div>
+          </div>
+        </div>
+        <div class="spec-grid" style="margin-top:0;">
+          <div class="spec-item"><span>Overall (All 40 files)</span><strong>32 / 40 (80.0%)</strong></div>
+          <div class="spec-item"><span>Unique 37 images</span><strong>29 / 37 (78.4%)</strong></div>
+          <div class="spec-item"><span>Unhealthy Recall</span><strong>19 / 20 (95.0%)</strong></div>
+          <div class="spec-item"><span>Healthy Specificity</span><strong>13 / 20 (65.0%)</strong></div>
+          <div class="spec-item"><span>Unhealthy Precision</span><strong>19 / 26 (73.1%)</strong></div>
+          <div class="spec-item"><span>Dataset Imbalance</span><strong>182 U : 91 H (2:1)</strong></div>
+        </div>
+      </div>
+    `;
+  } else if (key === "probes") {
+    el.innerHTML = `
+      <p style="margin:0 0 0.8rem;font-size:0.88rem;color:var(--text-muted);">
+        Independent real-leaf photos and adversarial compute probes executed live through Verilator 5.054 (<code>cnn_reg_sim</code>, 0 SVA errors, 2,339,011 cycles each):
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Test Input</th><th>Ground Truth</th><th>Verilator Prediction</th><th>score_0</th><th>score_1</th><th>Margin</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">znn/image_1.png</td><td>Healthy green leaf</td><td><span class="badge-ok">Healthy (0)</span></td><td class="mono">1026</td><td class="mono">-822</td><td class="mono">1848</td><td><span class="badge-ok">PASS</span></td></tr>
+            <tr><td class="mono">znn/image_2.png</td><td>Rust disease leaf</td><td><span class="badge-ok">Unhealthy (1)</span></td><td class="mono">3</td><td class="mono">1899</td><td class="mono">1896</td><td><span class="badge-ok">PASS</span></td></tr>
+            <tr><td class="mono">znn/image_3.png</td><td>Angular spots leaf</td><td><span class="badge-ok">Unhealthy (1)</span></td><td class="mono">-77</td><td class="mono">882</td><td class="mono">959</td><td><span class="badge-ok">PASS</span></td></tr>
+            <tr><td class="mono">znn/image_4.png</td><td>Healthy green leaf</td><td><span class="badge-ok">Healthy (0)</span></td><td class="mono">748</td><td class="mono">-408</td><td class="mono">1156</td><td><span class="badge-ok">PASS</span></td></tr>
+            <tr><td class="mono">uploaded_leaf.jpg</td><td>Brown lesions leaf</td><td><span class="badge-ok">Unhealthy (1)</span></td><td class="mono">422</td><td class="mono">546</td><td class="mono">124</td><td><span class="badge-ok">PASS</span></td></tr>
+            <tr><td class="mono">probe_rand_20261226</td><td>Unseen random seed</td><td><span class="badge-info">cls=1 (exact)</span></td><td class="mono">-14119</td><td class="mono">33627</td><td class="mono">47746</td><td><span class="badge-info">EXACT</span></td></tr>
+            <tr><td class="mono">probe_fc2_zero_w</td><td>Zeroed FC2 weights</td><td><span class="badge-info">cls=0 (biases)</span></td><td class="mono">8</td><td class="mono">-8</td><td class="mono">16</td><td><span class="badge-info">EXACT</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (key === "audit") {
+    el.innerHTML = `
+      <h3 style="margin:0 0 0.4rem;font-size:1.02rem;">Transparent Audit Findings (No RTL Math Bugs)</h3>
+      <ol class="audit-list">
+        <li><strong>Width truncation in <code>cnn_checker.sv:372</code> / <code>:271</code>:</strong> <span><code>c_rom_oor</code> compares <code>fc1_rom_addr == 18'd262144</code>, which truncates in 18 bits to <code>0</code> (48 hits = start + wrap); <code>A_ROM_DOUT_VALID</code> is always true for 18 bits. Widen to 19 bits to isolate the wrap cycle.</span></li>
+        <li><strong><code>coverification_package</code> unreachable-bin claim:</strong> <span>Marks <code>conv2.clamp_saturate_high</code> unreachable assuming all 16 kernel sums are negative. Direct check of <code>conv2_weights.mem</code> shows 5/16 channels (<code>oc=5,7,10,12,13</code>) are positive; <code>verify_sim</code> hits <code>c_c2_clamp_hi</code> 245&times; on corner cases.</span></li>
+        <li><strong>Verilator 5.054 compatibility (FIXED in repo):</strong> <span><code>cov_summary.py</code> now handles the new <code>\\x01t\\x02&lt;type&gt;</code> key field, and all <code>run_*.sh</code> / Python scripts use portable relative paths (no hardcoded <code>/home/z/</code>).</span></li>
+        <li><strong>Dataset imbalance &amp; duplicates:</strong> <span><code>test_meta.json</code> has 182 Unhealthy vs 91 Healthy images (explaining the 7 false positives), plus 3 exact MD5 duplicate pairs (<code>h8&equiv;h17</code>, <code>h9&equiv;h19</code>, <code>u9&equiv;u19</code>).</span></li>
+        <li><strong>RTL hardening suggestions:</strong> <span>Qualify <code>pixel_we</code> with <code>state == S_IDLE</code> in <code>cnn_top_industrial.v</code> and mask <code>fc1_rom_addr</code> on the benign wrap cycle for gate-level X-safety.</span></li>
+      </ol>
+    `;
+  }
 }
 
 document.addEventListener("DOMContentLoaded", initUI);

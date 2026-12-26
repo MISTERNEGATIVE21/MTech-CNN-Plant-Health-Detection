@@ -39,20 +39,21 @@
           <strong>Supervisor:</strong> Prof. Sanjay B. Dhok
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#ppa">Explore Multi-PDK PPA</a>
+          <a class="btn btn-primary" href="#verification">Explore SV Verification</a>
+          <a class="btn" href="verification/CNN_DUT_Testbench_Architecture.pdf">DUT &amp; TB Architecture (PDF)</a>
+          <a class="btn" href="#ppa">Multi-PDK PPA</a>
           <a class="btn" href="thesis/Rajarshi_Mondal_MT24MVD018_final.pdf">Final Thesis (PDF)</a>
-          <a class="btn" href="presentations/Rajarshi_Mondal_MT24MVD18.pdf">Defense Slides (PDF)</a>
           <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator">GitHub Repository</a>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-value">7 PDKs</div>
-            <div class="kpi-label">ASAP7 7nm, SAED 32nm, Nangate 45nm, TSMC 180nm, Sky130, IHP130, GF180</div>
+            <div class="kpi-value">100% / 58/59</div>
+            <div class="kpi-label">Verilator 5.054 DUT line/branch/expr coverage &amp; SVA functional bins (22/22 + fault PASS)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">100% Match</div>
-            <div class="kpi-label">Bit-exact scoreboard across Python Q7.8, Verilator, Icarus, VCS &amp; Xcelium</div>
+            <div class="kpi-value">7 PDKs</div>
+            <div class="kpi-label">ASAP7 7nm, SAED 32nm, Nangate 45nm, TSMC 180nm, Sky130, IHP130, GF180</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-value">140&times; Area</div>
@@ -136,10 +137,45 @@
 
     <section id="verification">
       <div class="container">
-        <h2 class="section-title">Cross-Engine &amp; Commercial Verification</h2>
+        <h2 class="section-title">SystemVerilog Verification, SVA &amp; Coverage Sign-Off</h2>
         <p class="section-desc">
-          Functional correctness was verified bit-for-bit across open-source and commercial EDA simulators before physical implementation.
+          Full IEEE 1800 SystemVerilog verification environment with a 43-signal white-box <code>bind</code> checker, 21 concurrent SVA assertions,
+          59 functional coverage bins, FSM fault injection, dual-engine coverification, and real-photo validation &mdash; re-verified live on <strong>Verilator 5.054</strong>.
         </p>
+
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-verif="coverage">Code &amp; Functional Coverage</button>
+          <button class="tab-btn" type="button" data-verif="confusion">Disease Detection Matrix</button>
+          <button class="tab-btn" type="button" data-verif="probes">Real Photos &amp; Compute Proofs</button>
+          <button class="tab-btn" type="button" data-verif="audit">Audit Findings &amp; Fixes</button>
+        </div>
+        <div id="verif-panel" class="panel" style="margin-bottom:1.5rem;"></div>
+
+        <h3 style="margin:1.75rem 0 0.6rem;font-size:1.15rem;">DUT &amp; Testbench Architecture Diagrams (Click to Zoom)</h3>
+        <div class="gallery-grid" style="margin-bottom:1.5rem;">
+          <div class="gallery-card" data-src="assets/img/dut_tb_arch-1.png" data-caption="Master Testbench &amp; DUT Architecture — Drivers, Monitors, 43-signal bind_cnn_checker.sv tap, SVA assertions &amp; coverage collectors">
+            <img class="contain-img" src="assets/img/dut_tb_arch-1.png" alt="Master DUT and Testbench Architecture" />
+            <div class="gallery-meta">
+              <h4>Master DUT &amp; Testbench Architecture</h4>
+              <p>Drivers, monitors, bind tap, SVA &amp; coverage (PDF p.1)</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/dut_tb_arch-2.png" data-caption="Internal Datapath, On-Chip Memories, Shared MAC &amp; 9-State Rolled FSM (2,339,011 cycles @ 50 MHz)">
+            <img class="contain-img" src="assets/img/dut_tb_arch-2.png" alt="DUT Datapath and Rolled FSM" />
+            <div class="gallery-meta">
+              <h4>Internal Datapath &amp; Rolled FSM</h4>
+              <p>Layer pipeline, cycle budget &amp; fault recovery (PDF p.2)</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/verification_architecture.png" data-caption="Self-Contained SystemVerilog Verification Environment (sv_env — 31-test plan &amp; 128-bin cross coverage)">
+            <img class="contain-img" src="assets/img/verification_architecture.png" alt="Self-Contained SV Verification Architecture" />
+            <div class="gallery-meta">
+              <h4>Self-Contained SV Env Diagram</h4>
+              <p>31-vector stimulus suite &amp; dual-engine overview</p>
+            </div>
+          </div>
+        </div>
+
         <div class="panel table-wrap">
           <table>
             <thead>
@@ -152,6 +188,20 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><strong>Verilator 5.054 + SVA</strong></td>
+                <td class="mono">cnn_top_industrial.v</td>
+                <td>22-test SV regression + FSM 4'hF fault</td>
+                <td class="mono">22/22 PASS &bull; 100% L/B/E &bull; 84% T &bull; 58/59 FC</td>
+                <td><a href="verification/CNN_DUT_Testbench_Architecture.pdf">Architecture PDF</a></td>
+              </tr>
+              <tr>
+                <td><strong>Dual-Engine Coverification</strong></td>
+                <td class="mono">cnn_top_industrial.v</td>
+                <td>Icarus + Verilator, T0&ndash;T4 + all -32768 stress</td>
+                <td class="mono">4/4 PASS &bull; 75.4M assertions &bull; 0 failures</td>
+                <td><a href="verification/Coverification_Signoff_Report_CNN_Plant_Health_Accelerator.pdf">Sign-Off PDF</a></td>
+              </tr>
               <tr>
                 <td>Python Q7.8 Reference</td>
                 <td class="mono">python_reference_sim_fixed.py</td>
@@ -167,10 +217,10 @@
                 <td><a href="reports/cross_engine_validation.txt">cross_engine_validation.txt</a></td>
               </tr>
               <tr>
-                <td>Verilator 5.044 Native C++</td>
+                <td>Verilator Full Benchmark</td>
                 <td class="mono">cnn_top_vl.v</td>
                 <td>40-image batch (20H + 20U)</td>
-                <td class="mono">32/40 (80.0% acc, 95% recall, 0.826 F1)</td>
+                <td class="mono">32/40 (80.0% acc, 95% recall, 65% spec)</td>
                 <td><code>sim/results/verilator_results_20260524_173104.json</code></td>
               </tr>
               <tr>
@@ -337,9 +387,18 @@
             </div>
           </div>
           <div class="doc-card">
-            <h3>Synthesis &amp; Verification Reports</h3>
+            <h3>SV Verification &amp; Architecture PDFs</h3>
+            <p>4-page vector DUT/TB architecture guide, dual-engine coverification sign-off, and full SVA coverage reports.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <a class="btn btn-primary" href="verification/CNN_DUT_Testbench_Architecture.pdf">Architecture PDF</a>
+              <a class="btn" href="verification/Coverification_Signoff_Report_CNN_Plant_Health_Accelerator.pdf">Coverification PDF</a>
+              <a class="btn" href="verification/verification_report.pdf">Full Report</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <h3>Synthesis &amp; Validation Reports</h3>
             <p>OpenROAD 3-PDK layout metrics, Yosys rolled 429-cell report, cross-engine validation, and 166.5 GB OOM study.</p>
-            <div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
               <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator/blob/main/docs/reports/multi_pdk_report.md" target="_blank" rel="noopener">Multi-PDK</a>
               <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator/blob/main/docs/reports/synthesizable_full_model_report.md" target="_blank" rel="noopener">Rolled Synth</a>
               <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator/blob/main/docs/reports/unrolled_oom_postmortem.md" target="_blank" rel="noopener">OOM Study</a>
@@ -348,8 +407,8 @@
         </div>
         <pre class="code-block">git clone https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator.git
 cd MTech-CNN-Plant-Health-Accelerator
-bash sim/industrial_tb/run_sim_industrial.sh   # Run rolled RTL scoreboard verification
-python3 sim/scripts/interface.py               # Run Verilator C++ batch validation</pre>
+cd verification/verify_sim/sim &amp;&amp; bash run_verilator.sh all      # 22-test SV + SVA + fault + coverage
+cd ../../coverification_package &amp;&amp; bash run_coverification.sh     # Dual-engine Icarus + Verilator</pre>
       </div>
     </section>
   </main>

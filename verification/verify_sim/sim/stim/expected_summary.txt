@@ -1,0 +1,22 @@
+idx name mode exp_class exp_score0 exp_score1
+  0 test_healthy_0               NORMAL     cls=0 s0=         622 s1=         325
+  1 test_healthy_1               NORMAL     cls=1 s0=         927 s1=        1317
+  2 test_healthy_2               NORMAL     cls=0 s0=         176 s1=        -220
+  3 test_healthy_3               NORMAL     cls=0 s0=         698 s1=         340
+  4 test_healthy_4               NORMAL     cls=1 s0=        -408 s1=        -292
+  5 test_unhealthy_0             NORMAL     cls=1 s0=       -1115 s1=        1003
+  6 test_unhealthy_1             NORMAL     cls=1 s0=          25 s1=         153
+  7 test_unhealthy_2             NORMAL     cls=1 s0=        -152 s1=        2371
+  8 test_unhealthy_3             NORMAL     cls=1 s0=        -421 s1=         127
+  9 test_unhealthy_4             NORMAL     cls=1 s0=       -1022 s1=        2079
+ 10 corner_all_zero              NORMAL     cls=0 s0=         134 s1=        -154
+ 11 corner_all_max_pos           NORMAL     cls=1 s0=      -24090 s1=       49635
+ 12 corner_all_max_neg           NORMAL     cls=1 s0=      -38132 s1=       57933
+ 13 corner_alt_sign              NORMAL     cls=1 s0=       18127 s1=       19696
+ 14 corner_random_uniform16      NORMAL     cls=1 s0=      -28531 s1=       75775
+ 15 corner_random_small          NORMAL     cls=1 s0=       -3647 s1=        8421
+ 16 corner_channel_stripes       NORMAL     cls=1 s0=      -49656 s1=       84577
+ 17 corner_row_gradient          NORMAL     cls=1 s0=      -19292 s1=       51004
+ 18 proto_back_to_back           B2B        cls=0 s0=         622 s1=         325
+ 19 proto_start_while_busy       START_BUSY cls=1 s0=          25 s1=         153
+ 20 proto_reset_midrun           RESET_MID  cls=0 s0=         622 s1=         325

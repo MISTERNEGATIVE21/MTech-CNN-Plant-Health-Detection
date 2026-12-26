@@ -1,0 +1,20 @@
+[
+  {
+    "file": "test_healthy_0",
+    "score0": 622,
+    "score1": 325,
+    "class": 0
+  },
+  {
+    "file": "test_unhealthy_0",
+    "score0": -1115,
+    "score1": 1003,
+    "class": 1
+  },
+  {
+    "file": "stress_all_min",
+    "score0": -38132,
+    "score1": 57933,
+    "class": 1
+  }
+]

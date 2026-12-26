@@ -1,0 +1,662 @@
+{
+  "ntests": 31,
+  "tests": [
+    {
+      "idx": 1,
+      "name": "R_test_healthy_0",
+      "category": "REAL_IMAGE",
+      "description": "Real leaf image (Healthy) from repo dataset",
+      "mode": 0,
+      "score0": 622,
+      "score1": 325,
+      "class": 0,
+      "margin": 297,
+      "fc1_acc_bound": 326107136,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 2,
+      "name": "R_test_unhealthy_0",
+      "category": "REAL_IMAGE",
+      "description": "Real leaf image (Unhealthy) from repo dataset",
+      "mode": 0,
+      "score0": -1115,
+      "score1": 1003,
+      "class": 1,
+      "margin": -2118,
+      "fc1_acc_bound": 337641472,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 3,
+      "name": "R_test_healthy_2",
+      "category": "REAL_IMAGE",
+      "description": "Real leaf image (Healthy) from repo dataset",
+      "mode": 0,
+      "score0": 176,
+      "score1": -220,
+      "class": 0,
+      "margin": 396,
+      "fc1_acc_bound": 328204288,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 4,
+      "name": "R_test_healthy_3",
+      "category": "REAL_IMAGE",
+      "description": "Real leaf image (Healthy) from repo dataset",
+      "mode": 4,
+      "score0": 698,
+      "score1": 340,
+      "class": 0,
+      "margin": 358,
+      "fc1_acc_bound": 327680000,
+      "overflow_risk": "no",
+      "mode_name": "B2B"
+    },
+    {
+      "idx": 5,
+      "name": "R_test_unhealthy_10",
+      "category": "REAL_IMAGE",
+      "description": "Real leaf image (Unhealthy) from repo dataset",
+      "mode": 3,
+      "score0": -740,
+      "score1": 1822,
+      "class": 1,
+      "margin": -2562,
+      "fc1_acc_bound": 330825728,
+      "overflow_risk": "no",
+      "mode_name": "BUSY_START"
+    },
+    {
+      "idx": 6,
+      "name": "R_test_unhealthy_11",
+      "category": "REAL_IMAGE",
+      "description": "Real leaf image (Unhealthy) from repo dataset",
+      "mode": 0,
+      "score0": -484,
+      "score1": -106,
+      "class": 1,
+      "margin": -378,
+      "fc1_acc_bound": 368050176,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 7,
+      "name": "C_all_zero",
+      "category": "CORNER",
+      "description": "All-zero image (bias-only path, zero MAC products)",
+      "mode": 1,
+      "score0": 134,
+      "score1": -154,
+      "class": 0,
+      "margin": 288,
+      "fc1_acc_bound": 18874368,
+      "overflow_risk": "no",
+      "mode_name": "RESET_MID(CONV1)"
+    },
+    {
+      "idx": 8,
+      "name": "C_sat_pos",
+      "category": "CORNER",
+      "description": "All +32767 saturation (positive full scale)",
+      "mode": 0,
+      "score0": -24090,
+      "score1": 49635,
+      "class": 1,
+      "margin": -73725,
+      "fc1_acc_bound": 9183952896,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 9,
+      "name": "C_sat_neg",
+      "category": "CORNER",
+      "description": "All -32768 saturation (negative full scale)",
+      "mode": 0,
+      "score0": -38132,
+      "score1": 57933,
+      "class": 1,
+      "margin": -96065,
+      "fc1_acc_bound": 15541993472,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 10,
+      "name": "C_lsb_pos",
+      "category": "CORNER",
+      "description": "All +1 (LSB positive sensitivity)",
+      "mode": 2,
+      "score0": 134,
+      "score1": -151,
+      "class": 0,
+      "margin": 285,
+      "fc1_acc_bound": 18874368,
+      "overflow_risk": "no",
+      "mode_name": "RESET_MID(FC1)"
+    },
+    {
+      "idx": 11,
+      "name": "C_lsb_neg",
+      "category": "CORNER",
+      "description": "All -1 (LSB negative sensitivity)",
+      "mode": 0,
+      "score0": 130,
+      "score1": -150,
+      "class": 0,
+      "margin": 280,
+      "fc1_acc_bound": 18874368,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 12,
+      "name": "C_checkerboard",
+      "category": "CORNER",
+      "description": "Checkerboard +-1024 (high-frequency spatial energy)",
+      "mode": 0,
+      "score0": -8549,
+      "score1": 23519,
+      "class": 1,
+      "margin": -32068,
+      "fc1_acc_bound": 1008205824,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 13,
+      "name": "C_gradient",
+      "category": "CORNER",
+      "description": "Horizontal/vertical gradient -4096..+4096",
+      "mode": 0,
+      "score0": -4720,
+      "score1": 11595,
+      "class": 1,
+      "margin": -16315,
+      "fc1_acc_bound": 2600468480,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 14,
+      "name": "C_hot_center",
+      "category": "CORNER",
+      "description": "Single hot pixel at center (+32767)",
+      "mode": 0,
+      "score0": -7588,
+      "score1": 18888,
+      "class": 1,
+      "margin": -26476,
+      "fc1_acc_bound": 6573522944,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 15,
+      "name": "C_hot_corner",
+      "category": "CORNER",
+      "description": "Hot pixels at (0,0)=-32768 and (63,63)=+32767 (zero-padding path)",
+      "mode": 0,
+      "score0": -568,
+      "score1": -1354,
+      "class": 0,
+      "margin": 786,
+      "fc1_acc_bound": 5106565120,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 16,
+      "name": "C_alternating",
+      "category": "CORNER",
+      "description": "Alternating +-4096 blocks",
+      "mode": 0,
+      "score0": -3948,
+      "score1": 15148,
+      "class": 1,
+      "margin": -19096,
+      "fc1_acc_bound": 4172283904,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 17,
+      "name": "C_half_sat",
+      "category": "CORNER",
+      "description": "Left half +32767 / right half -32768",
+      "mode": 0,
+      "score0": -22744,
+      "score1": 51013,
+      "class": 1,
+      "margin": -73757,
+      "fc1_acc_bound": 17179344896,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 18,
+      "name": "C_q_one",
+      "category": "CORNER",
+      "description": "Uniform +1.0 (Q7.8 exact 256)",
+      "mode": 0,
+      "score0": -65,
+      "score1": 72,
+      "class": 1,
+      "margin": -137,
+      "fc1_acc_bound": 59244544,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 19,
+      "name": "C_q_negone",
+      "category": "CORNER",
+      "description": "Uniform -1.0 (Q7.8 exact -256)",
+      "mode": 0,
+      "score0": -54,
+      "score1": 506,
+      "class": 1,
+      "margin": -560,
+      "fc1_acc_bound": 155713536,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 20,
+      "name": "C_zero_blk256",
+      "category": "CORNER",
+      "description": "All-zero with 8x8 +256 center block (pp score signs)",
+      "mode": 0,
+      "score0": 67,
+      "score1": 108,
+      "class": 1,
+      "margin": -41,
+      "fc1_acc_bound": 63438848,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 21,
+      "name": "N_rand_uniform",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random, realistic leaf range [-542,469] (uniform)",
+      "mode": 0,
+      "score0": -3711,
+      "score1": 8637,
+      "class": 1,
+      "margin": -12348,
+      "fc1_acc_bound": 451936256,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 22,
+      "name": "N_rand_normal",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random, Gaussian sigma=300 clipped [-1024,1024]",
+      "mode": 0,
+      "score0": -3123,
+      "score1": 8894,
+      "class": 1,
+      "margin": -12017,
+      "fc1_acc_bound": 450363392,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 23,
+      "name": "N_rand_binary",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random, binary 0/+32767 dither",
+      "mode": 0,
+      "score0": -31701,
+      "score1": 79245,
+      "class": 1,
+      "margin": -110946,
+      "fc1_acc_bound": 17179344896,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 24,
+      "name": "N_rand_tails",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random full range with 5% saturation tails",
+      "mode": 0,
+      "score0": -45328,
+      "score1": 74681,
+      "class": 1,
+      "margin": -120009,
+      "fc1_acc_bound": 17179344896,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 25,
+      "name": "N_rand_uniform2",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random widened range [-2048,2048] (uniform)",
+      "mode": 0,
+      "score0": -16108,
+      "score1": 35579,
+      "class": 1,
+      "margin": -51687,
+      "fc1_acc_bound": 1812463616,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 26,
+      "name": "N_rand_pos",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random positive-only [0,16384]",
+      "mode": 0,
+      "score0": -22652,
+      "score1": 68210,
+      "class": 1,
+      "margin": -90862,
+      "fc1_acc_bound": 5584715776,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 27,
+      "name": "N_noisy_healthy",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Healthy_0 + uniform noise +-30 (class-0 random, pp signs)",
+      "mode": 0,
+      "score0": 501,
+      "score1": 388,
+      "class": 0,
+      "margin": 113,
+      "fc1_acc_bound": 333447168,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 28,
+      "name": "N_noisy_healthy3",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Healthy_3 + uniform noise +-30 (class-0 random, pn signs)",
+      "mode": 0,
+      "score0": 635,
+      "score1": 424,
+      "class": 0,
+      "margin": 211,
+      "fc1_acc_bound": 324009984,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 29,
+      "name": "N_rand_negative",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Constrained-random negative-only [-2048,-512] (nn signs)",
+      "mode": 0,
+      "score0": -2627,
+      "score1": 9061,
+      "class": 1,
+      "margin": -11688,
+      "fc1_acc_bound": 1235222528,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 30,
+      "name": "N_noisy_healthy2",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Healthy_2 + uniform noise +-15 (class-0 random, pn signs)",
+      "mode": 0,
+      "score0": 153,
+      "score1": -227,
+      "class": 0,
+      "margin": 380,
+      "fc1_acc_bound": 332398592,
+      "overflow_risk": "no",
+      "mode_name": "NORMAL"
+    },
+    {
+      "idx": 31,
+      "name": "N_noisy_hotcorner",
+      "category": "CONSTRAINED_RANDOM",
+      "description": "Corner hot-pixel image + noise +-40 (random, nn signs)",
+      "mode": 0,
+      "score0": -948,
+      "score1": -439,
+      "class": 1,
+      "margin": -509,
+      "fc1_acc_bound": 5111283712,
+      "overflow_risk": "YES",
+      "mode_name": "NORMAL"
+    }
+  ],
+  "cov_groups": [
+    {
+      "id": "G1",
+      "name": "Input pixel value classes",
+      "bins": 12,
+      "hit": 12,
+      "pct": 100.0
+    },
+    {
+      "id": "G2",
+      "name": "Image-level stimulus classes",
+      "bins": 8,
+      "hit": 8,
+      "pct": 100.0
+    },
+    {
+      "id": "G3",
+      "name": "FSM states",
+      "bins": 9,
+      "hit": 9,
+      "pct": 100.0
+    },
+    {
+      "id": "G4",
+      "name": "FSM arcs",
+      "bins": 10,
+      "hit": 10,
+      "pct": 100.0
+    },
+    {
+      "id": "G5",
+      "name": "Counter boundary events",
+      "bins": 40,
+      "hit": 40,
+      "pct": 100.0
+    },
+    {
+      "id": "G6",
+      "name": "Protocol events",
+      "bins": 9,
+      "hit": 9,
+      "pct": 100.0
+    },
+    {
+      "id": "G7",
+      "name": "Result space (class / sign / margin)",
+      "bins": 10,
+      "hit": 10,
+      "pct": 100.0
+    },
+    {
+      "id": "G8",
+      "name": "Datapath events (clamp / relu / mac)",
+      "bins": 12,
+      "hit": 12,
+      "pct": 100.0
+    },
+    {
+      "id": "G9",
+      "name": "Cross: stimulus category x predicted class",
+      "bins": 6,
+      "hit": 6,
+      "pct": 100.0
+    },
+    {
+      "id": "G10",
+      "name": "Cross: stimulus category x score-sign pair",
+      "bins": 12,
+      "hit": 12,
+      "pct": 100.0
+    }
+  ],
+  "cov_total": {
+    "bins": 128,
+    "hit": 128,
+    "pct": 100.0
+  },
+  "code_cov": {
+    "cnn_memories.v": {
+      "v_branch": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100.0
+      },
+      "v_line": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100.0
+      },
+      "v_toggle": {
+        "covered": 479,
+        "total": 489,
+        "pct": 97.96
+      }
+    },
+    "cnn_top_industrial_sim.v": {
+      "v_branch": {
+        "covered": 26,
+        "total": 26,
+        "pct": 100.0
+      },
+      "v_line": {
+        "covered": 43,
+        "total": 44,
+        "pct": 97.73
+      },
+      "v_toggle": {
+        "covered": 1486,
+        "total": 1719,
+        "pct": 86.45
+      }
+    },
+    "fc1_weight_rom_industrial.v": {
+      "v_line": {
+        "covered": 2,
+        "total": 2,
+        "pct": 100.0
+      },
+      "v_toggle": {
+        "covered": 27,
+        "total": 27,
+        "pct": 100.0
+      }
+    },
+    "waivers": {
+      "toggle_waived_points": 243,
+      "toggle_reasons": {
+        "ROM-constant bias bits (loaded once, read-only)": 199,
+        "post-ReLU sign bits (pool data >= 0 by construction)": 25,
+        "even-coordinate 2x2 pool window address bits": 10,
+        "counter/class_out bits beyond design range": 9
+      },
+      "line_waived_points": 1,
+      "line_reason": "default: state <= S_IDLE -- illegal-state recovery, unreachable in fault-free operation"
+    },
+    "line_effective": {
+      "covered": 44,
+      "total": 44,
+      "pct": 100.0
+    },
+    "branch_total": {
+      "covered": 36,
+      "total": 36,
+      "pct": 100.0
+    },
+    "toggle_total": {
+      "covered": 1992,
+      "total": 2235,
+      "raw_pct": 89.13,
+      "effective_pct": 100.0,
+      "waived": 243
+    },
+    "SVA_user_coverage": {
+      "covered": 25,
+      "total": 25
+    }
+  },
+  "run_summary": {
+    "tests": 31,
+    "pass": 32,
+    "fail": 0,
+    "runs": 32,
+    "aborted": 2
+  },
+  "weight_stats": [
+    {
+      "name": "conv1_weights",
+      "count": 216,
+      "min": -50,
+      "max": 58,
+      "mean": -1.153
+    },
+    {
+      "name": "conv1_biases",
+      "count": 8,
+      "min": -41,
+      "max": 29,
+      "mean": -7.875
+    },
+    {
+      "name": "conv2_weights",
+      "count": 1152,
+      "min": -50,
+      "max": 53,
+      "mean": -0.576
+    },
+    {
+      "name": "conv2_biases",
+      "count": 16,
+      "min": -31,
+      "max": 30,
+      "mean": -0.938
+    },
+    {
+      "name": "fc1_weights",
+      "count": 262144,
+      "min": -88,
+      "max": 95,
+      "mean": -0.072
+    },
+    {
+      "name": "fc1_biases",
+      "count": 64,
+      "min": -10,
+      "max": 9,
+      "mean": -0.328
+    },
+    {
+      "name": "fc2_weights",
+      "count": 128,
+      "min": -38,
+      "max": 41,
+      "mean": 0.477
+    },
+    {
+      "name": "fc2_biases",
+      "count": 2,
+      "min": -8,
+      "max": 8,
+      "mean": 0.0
+    }
+  ],
+  "weight_total": 263730
+}

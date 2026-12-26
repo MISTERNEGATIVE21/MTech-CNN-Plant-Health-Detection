@@ -1,0 +1,80 @@
+{
+  "cnn_memories.v": {
+    "v_branch": {
+      "covered": 10,
+      "total": 10,
+      "pct": 100.0
+    },
+    "v_line": {
+      "covered": 10,
+      "total": 10,
+      "pct": 100.0
+    },
+    "v_toggle": {
+      "covered": 479,
+      "total": 489,
+      "pct": 97.96
+    }
+  },
+  "cnn_top_industrial_sim.v": {
+    "v_branch": {
+      "covered": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "v_line": {
+      "covered": 43,
+      "total": 44,
+      "pct": 97.73
+    },
+    "v_toggle": {
+      "covered": 1486,
+      "total": 1719,
+      "pct": 86.45
+    }
+  },
+  "fc1_weight_rom_industrial.v": {
+    "v_line": {
+      "covered": 2,
+      "total": 2,
+      "pct": 100.0
+    },
+    "v_toggle": {
+      "covered": 27,
+      "total": 27,
+      "pct": 100.0
+    }
+  },
+  "waivers": {
+    "toggle_waived_points": 243,
+    "toggle_reasons": {
+      "ROM-constant bias bits (loaded once, read-only)": 199,
+      "post-ReLU sign bits (pool data >= 0 by construction)": 25,
+      "even-coordinate 2x2 pool window address bits": 10,
+      "counter/class_out bits beyond design range": 9
+    },
+    "line_waived_points": 1,
+    "line_reason": "default: state <= S_IDLE -- illegal-state recovery, unreachable in fault-free operation"
+  },
+  "line_effective": {
+    "covered": 44,
+    "total": 44,
+    "pct": 100.0
+  },
+  "branch_total": {
+    "covered": 36,
+    "total": 36,
+    "pct": 100.0
+  },
+  "toggle_total": {
+    "covered": 1992,
+    "total": 2235,
+    "raw_pct": 89.13,
+    "effective_pct": 100.0,
+    "waived": 243
+  },
+  "SVA_user_coverage": {
+    "covered": 25,
+    "total": 25
+  }
+}

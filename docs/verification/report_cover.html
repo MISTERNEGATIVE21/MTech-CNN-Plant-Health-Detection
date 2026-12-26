@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #3a4550;     /* HEADER_FILL (M tier) */
+    --accent: #3387db;      /* ACCENT (XS tier) */
+    --text: #151718;        /* TEXT_PRIMARY */
+    --muted: #82878c;       /* TEXT_MUTED */
+    --cover-block: #404f5e; /* COVER_BLOCK */
+  }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+  .cover-page {
+    position: relative; width: 794px; height: 1123px; background: #FFFFFF;
+    border: none !important; outline: none !important; box-shadow: none !important;
+    font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text);
+  }
+  /* Layer 1: background grid (clipped) */
+  .layer1 { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(58, 69, 80, 0.05) 0.5px, transparent 0.5px),
+      linear-gradient(90deg, rgba(58, 69, 80, 0.05) 0.5px, transparent 0.5px);
+    background-size: 50px 50px;
+  }
+  /* Layer 2: structure */
+  .layer2 { position: absolute; inset: 0; z-index: 2; }
+  .anchor-line {
+    position: absolute; left: 95px; top: 112px; height: 899px; width: 8px;
+    background: var(--primary);
+  }
+  /* Layer 3: content */
+  .layer3 { position: absolute; inset: 0; z-index: 3; }
+  .kicker {
+    position: absolute; left: 143px; top: 168px; width: 560px;
+    font-size: 16px; font-weight: 400; letter-spacing: 3px;
+    color: var(--primary); opacity: 0.62; text-transform: uppercase;
+  }
+  .hero {
+    position: absolute; left: 143px; top: 320px; width: 580px;
+    font-size: 54px; font-weight: 900; line-height: 1.15; color: var(--text);
+  }
+  .hero .accent { color: var(--accent); }
+  .summary {
+    position: absolute; left: 143px; top: 566px; width: 476px;
+    font-size: 16.5px; font-weight: 400; line-height: 1.6;
+    color: var(--text); opacity: 0.85;
+  }
+  .meta {
+    position: absolute; left: 143px; top: 830px; width: 520px;
+    font-size: 15px; line-height: 1.75; color: var(--text);
+  }
+  .meta .k { color: var(--muted); display: inline-block; width: 132px; }
+  .meta b { font-weight: 650; }
+  .footer {
+    position: absolute; left: 143px; top: 1028px; width: 560px;
+    font-size: 12.5px; letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="cover-page">
+  <div class="layer1"><div class="grid"></div></div>
+  <div class="layer2"><div class="anchor-line"></div></div>
+  <div class="layer3">
+    <div class="kicker">Functional &amp; Code Coverage Verification Report</div>
+    <div class="hero">CNN Plant Health<br>Accelerator<br><span class="accent">Verification</span></div>
+    <div class="summary">
+      Independent senior-verification-engineer review of the sim folder: a portable
+      SystemVerilog environment with SVA assertions, a bit-exact golden reference model,
+      and a 31-test stimulus plan covering real leaf images, corner patterns and
+      constrained-random data, executed on Icarus Verilog 12 and Verilator 5.032.
+    </div>
+    <div class="meta">
+      <div><span class="k">DUT</span> <b>cnn_top_industrial</b> (rolled FSM + MAC, Q7.8/Q0.7)</div>
+      <div><span class="k">Result</span> <b>32/32 inference runs PASS</b>, 0 assertion failures</div>
+      <div><span class="k">Coverage</span> Functional 128/128 bins (100%) · Branch 100% · Line 100%*</div>
+      <div><span class="k">Date</span> December 2026</div>
+    </div>
+    <div class="footer">MTech-CNN-Plant-Health-Accelerator · MISTERNEGATIVE21 · sim/verification</div>
+  </div>
+</div>
+</body>
+</html>

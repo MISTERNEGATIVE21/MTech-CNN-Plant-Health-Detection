@@ -1,0 +1,75 @@
+=== [trimmed] per-test scoreboard lines (full debug trace excerpt below) ===
+[TEST 0] mode=0 exp(cls=0, s0=622, s1=325) stim=stim/stim_0.mem
+[TB] got(cls=0, s0=622, s1=325) lat=2339011 cycles -> PASS
+RESULT_LINE idx=0 mode=0 pass=1 lat=2339011
+[TEST 1] mode=0 exp(cls=1, s0=927, s1=1317) stim=stim/stim_1.mem
+[TB] got(cls=1, s0=927, s1=1317) lat=2339011 cycles -> PASS
+RESULT_LINE idx=1 mode=0 pass=1 lat=2339011
+[TEST 2] mode=0 exp(cls=0, s0=176, s1=-220) stim=stim/stim_2.mem
+[TB] got(cls=0, s0=176, s1=-220) lat=2339011 cycles -> PASS
+RESULT_LINE idx=2 mode=0 pass=1 lat=2339011
+[TEST 3] mode=0 exp(cls=0, s0=698, s1=340) stim=stim/stim_3.mem
+[TB] got(cls=0, s0=698, s1=340) lat=2339011 cycles -> PASS
+RESULT_LINE idx=3 mode=0 pass=1 lat=2339011
+[TEST 4] mode=0 exp(cls=1, s0=-408, s1=-292) stim=stim/stim_4.mem
+[TB] got(cls=1, s0=-408, s1=-292) lat=2339011 cycles -> PASS
+RESULT_LINE idx=4 mode=0 pass=1 lat=2339011
+[TEST 5] mode=0 exp(cls=1, s0=-1115, s1=1003) stim=stim/stim_5.mem
+[TB] got(cls=1, s0=-1115, s1=1003) lat=2339011 cycles -> PASS
+RESULT_LINE idx=5 mode=0 pass=1 lat=2339011
+[TEST 6] mode=0 exp(cls=1, s0=25, s1=153) stim=stim/stim_6.mem
+[TB] got(cls=1, s0=25, s1=153) lat=2339011 cycles -> PASS
+RESULT_LINE idx=6 mode=0 pass=1 lat=2339011
+[TEST 7] mode=0 exp(cls=1, s0=-152, s1=2371) stim=stim/stim_7.mem
+[TB] got(cls=1, s0=-152, s1=2371) lat=2339011 cycles -> PASS
+RESULT_LINE idx=7 mode=0 pass=1 lat=2339011
+[TEST 8] mode=0 exp(cls=1, s0=-421, s1=127) stim=stim/stim_8.mem
+[TB] got(cls=1, s0=-421, s1=127) lat=2339011 cycles -> PASS
+RESULT_LINE idx=8 mode=0 pass=1 lat=2339011
+[TEST 9] mode=0 exp(cls=1, s0=-1022, s1=2079) stim=stim/stim_9.mem
+[TB] got(cls=1, s0=-1022, s1=2079) lat=2339011 cycles -> PASS
+RESULT_LINE idx=9 mode=0 pass=1 lat=2339011
+[TEST 10] mode=0 exp(cls=0, s0=134, s1=-154) stim=stim/stim_10.mem
+[TB] got(cls=0, s0=134, s1=-154) lat=2339011 cycles -> PASS
+RESULT_LINE idx=10 mode=0 pass=1 lat=2339011
+[TEST 11] mode=0 exp(cls=1, s0=-24090, s1=49635) stim=stim/stim_11.mem
+[TB] got(cls=1, s0=-24090, s1=49635) lat=2339011 cycles -> PASS
+RESULT_LINE idx=11 mode=0 pass=1 lat=2339011
+[TEST 12] mode=0 exp(cls=1, s0=-38132, s1=57933) stim=stim/stim_12.mem
+[TB] got(cls=1, s0=-38132, s1=57933) lat=2339011 cycles -> PASS
+RESULT_LINE idx=12 mode=0 pass=1 lat=2339011
+[TEST 13] mode=0 exp(cls=1, s0=18127, s1=19696) stim=stim/stim_13.mem
+[TB] got(cls=1, s0=18127, s1=19696) lat=2339011 cycles -> PASS
+RESULT_LINE idx=13 mode=0 pass=1 lat=2339011
+[TEST 14] mode=0 exp(cls=1, s0=-28531, s1=75775) stim=stim/stim_14.mem
+[TB] got(cls=1, s0=-28531, s1=75775) lat=2339011 cycles -> PASS
+RESULT_LINE idx=14 mode=0 pass=1 lat=2339011
+[TEST 15] mode=0 exp(cls=1, s0=-3647, s1=8421) stim=stim/stim_15.mem
+[TB] got(cls=1, s0=-3647, s1=8421) lat=2339011 cycles -> PASS
+RESULT_LINE idx=15 mode=0 pass=1 lat=2339011
+[TEST 16] mode=0 exp(cls=1, s0=-49656, s1=84577) stim=stim/stim_16.mem
+[TB] got(cls=1, s0=-49656, s1=84577) lat=2339011 cycles -> PASS
+RESULT_LINE idx=16 mode=0 pass=1 lat=2339011
+[TEST 17] mode=0 exp(cls=1, s0=-19292, s1=51004) stim=stim/stim_17.mem
+[TB] got(cls=1, s0=-19292, s1=51004) lat=2339011 cycles -> PASS
+RESULT_LINE idx=17 mode=0 pass=1 lat=2339011
+[TEST 18] mode=1 exp(cls=0, s0=622, s1=325) stim=stim/stim_18.mem
+[TB] got(cls=0, s0=622, s1=325) lat=2339011 cycles -> PASS
+RESULT_LINE idx=18 mode=1 pass=1 lat=2339011
+[TEST 19] mode=2 exp(cls=1, s0=25, s1=153) stim=stim/stim_19.mem
+[TB] got(cls=1, s0=25, s1=153) lat=2239010 cycles -> PASS
+RESULT_LINE idx=19 mode=2 pass=1 lat=2239010
+[TEST 20] mode=3 exp(cls=0, s0=622, s1=325) stim=stim/stim_20.mem
+[TB] got(cls=0, s0=622, s1=325) lat=2339011 cycles -> PASS
+RESULT_LINE idx=20 mode=3 pass=1 lat=2339011
+[TEST 21] mode=0 exp(cls=0, s0=-15, s1=-15) stim=stim/stim_21.mem
+[TB] got(cls=0, s0=-15, s1=-15) lat=2339011 cycles -> PASS
+RESULT_LINE idx=21 mode=0 pass=1 lat=2339011
+ REGRESSION SUMMARY: tests=22 pass=22 fail=0
+FINAL_SCOREBOARD: PASS
+CHK_ASSERT_ERRORS=0
+
+=== sample of DUT runtime debug trace (from untrimmed log, CONV1 MAC steps) ===
+[DEBUG CONV1 STEP] kh=0, kw=0, ic=0: raddr=4031, rdata=fde2, padded=0000, w=f5, mac=00000000
+[DEBUG CONV1 STEP] kh=0, kw=1, ic=0: raddr=16320, rdata=0000, padded=0000, w=dd, mac=00000000
+... 379044 debug lines total in untrimmed log
