@@ -1,0 +1,230 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Dec 26 12:51:33 2026
+# Process ID         : 1361290
+# Current directory  : /home/mister/.gemini/antigravity-cli/brain/3b6f7a68-4b76-4c67-ad31-98cf82eed1c6/scratch/vivado_fpga_xsim
+# Command line       : xsim -mode tcl -source {xsim.dir/tb_fpga_snap/xsim_script.tcl}
+# Log file           : /home/mister/.gemini/antigravity-cli/brain/3b6f7a68-4b76-4c67-ad31-98cf82eed1c6/scratch/vivado_fpga_xsim/xsim.log
+# Journal file       : /home/mister/.gemini/antigravity-cli/brain/3b6f7a68-4b76-4c67-ad31-98cf82eed1c6/scratch/vivado_fpga_xsim/xsim.jou
+# Running On         : omarchy
+# Platform           : Arch
+# Operating System   : Arch Linux
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-12700H
+# CPU Frequency      : 1095.771 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16444 MB
+# Swap memory        : 33623 MB
+# Total Virtual      : 50067 MB
+# Available Virtual  : 36259 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_fpga_snap/xsim_script.tcl
+# xsim {tb_fpga_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=================================================================
+ COVERIFICATION RUNTIME SIMULATION - cnn_top_industrial
+ DUT  : rtl/industrial_rolled (rolled Q7.8 CNN, single MAC engine)
+ TB   : tb_cnn_top_coverification.sv (self-checking, SVA-companion)
+ GOLD : Q7.8 Python reference engine (golden_expected.svh)
+=================================================================
+
+[T0] reset behaviour + post-reset architectural checks
+
+[T1] healthy image (test_healthy_0) + busy-start negative test
+[TB] streamed 12288 pixels into input buffer
+[FSM] cyc=12293 t=245952000 ns : S_IDLE -> S_CONV1
+[FSM] cyc=897029 t=17940672000 ns : S_CONV1 -> S_POOL1
+[FSM] cyc=905221 t=18104512000 ns : S_POOL1 -> S_CONV2
+[FSM] cyc=2084869 t=41697472000 ns : S_CONV2 -> S_POOL2
+[FSM] cyc=2088965 t=41779392000 ns : S_POOL2 -> S_FC1
+[FSM] cyc=2351173 t=47023552000 ns : S_FC1 -> S_FC2
+[FSM] cyc=2351303 t=47026152000 ns : S_FC2 -> S_ARGMAX
+[FSM] cyc=2351304 t=47026172000 ns : S_ARGMAX -> S_DONE
+[FSM] cyc=2351305 t=47026192000 ns : S_DONE -> S_IDLE
+------------------------------------------------------------
+[SCOREBOARD] scenario=T1_healthy_busy_start_inject image=test_healthy_0
+  cycles_to_done   : 2339011 (~46.780 ms @ 50 MHz)
+  class expected   : 0
+  class observed   : 0
+  score_0 expected : 622 (0x0000026e)  Q7.8=2.429688
+  score_0 observed : 622 (0x0000026e)  Q7.8=2.429688
+  score_1 expected : 325 (0x00000145)  Q7.8=1.269531
+  score_1 observed : 325 (0x00000145)  Q7.8=1.269531
+  VERDICT: MATCH SUCCESS (bit-exact)
+------------------------------------------------------------
+[NEG-TEST] busy-start pulses injected mid-CONV1/mid-FC1 and ignored
+
+[T2] unhealthy image (test_unhealthy_0)
+[TB] streamed 12288 pixels into input buffer
+[FSM] cyc=2363599 t=47272072000 ns : S_IDLE -> S_CONV1
+[FSM] cyc=3248335 t=64966792000 ns : S_CONV1 -> S_POOL1
+[FSM] cyc=3256527 t=65130632000 ns : S_POOL1 -> S_CONV2
+[FSM] cyc=4436175 t=88723592000 ns : S_CONV2 -> S_POOL2
+[FSM] cyc=4440271 t=88805512000 ns : S_POOL2 -> S_FC1
+[FSM] cyc=4702479 t=94049672000 ns : S_FC1 -> S_FC2
+[FSM] cyc=4702609 t=94052272000 ns : S_FC2 -> S_ARGMAX
+[FSM] cyc=4702610 t=94052292000 ns : S_ARGMAX -> S_DONE
+[FSM] cyc=4702611 t=94052312000 ns : S_DONE -> S_IDLE
+------------------------------------------------------------
+[SCOREBOARD] scenario=T2_unhealthy_clean_run image=test_unhealthy_0
+  cycles_to_done   : 2339013 (~46.780 ms @ 50 MHz)
+  class expected   : 1
+  class observed   : 1
+  score_0 expected : -1115 (0xfffffba5)  Q7.8=-4.355469
+  score_0 observed : -1115 (0xfffffba5)  Q7.8=-4.355469
+  score_1 expected : 1003 (0x000003eb)  Q7.8=3.917969
+  score_1 observed : 1003 (0x000003eb)  Q7.8=3.917969
+  VERDICT: MATCH SUCCESS (bit-exact)
+------------------------------------------------------------
+
+[T3] back-to-back restart: new start immediately after done (no reset)
+[TB] streamed 12288 pixels into input buffer
+[FSM] cyc=4714905 t=94298192000 ns : S_IDLE -> S_CONV1
+[FSM] cyc=5599641 t=111992912000 ns : S_CONV1 -> S_POOL1
+[FSM] cyc=5607833 t=112156752000 ns : S_POOL1 -> S_CONV2
+[FSM] cyc=6787481 t=135749712000 ns : S_CONV2 -> S_POOL2
+[FSM] cyc=6791577 t=135831632000 ns : S_POOL2 -> S_FC1
+[FSM] cyc=7053785 t=141075792000 ns : S_FC1 -> S_FC2
+[FSM] cyc=7053915 t=141078392000 ns : S_FC2 -> S_ARGMAX
+[FSM] cyc=7053916 t=141078412000 ns : S_ARGMAX -> S_DONE
+[FSM] cyc=7053917 t=141078432000 ns : S_DONE -> S_IDLE
+------------------------------------------------------------
+[SCOREBOARD] scenario=T3_back_to_back_healthy image=test_healthy_0
+  cycles_to_done   : 2339013 (~46.780 ms @ 50 MHz)
+  class expected   : 0
+  class observed   : 0
+  score_0 expected : 622 (0x0000026e)  Q7.8=2.429688
+  score_0 observed : 622 (0x0000026e)  Q7.8=2.429688
+  score_1 expected : 325 (0x00000145)  Q7.8=1.269531
+  score_1 observed : 325 (0x00000145)  Q7.8=1.269531
+  VERDICT: MATCH SUCCESS (bit-exact)
+------------------------------------------------------------
+
+[T3b] synthetic range-stressor (all pixels -32768, clamps saturate)
+[TB] streamed 12288 pixels into input buffer
+[FSM] cyc=7066211 t=141324312000 ns : S_IDLE -> S_CONV1
+[FSM] cyc=7950947 t=159019032000 ns : S_CONV1 -> S_POOL1
+[FSM] cyc=7959139 t=159182872000 ns : S_POOL1 -> S_CONV2
+[FSM] cyc=9138787 t=182775832000 ns : S_CONV2 -> S_POOL2
+[FSM] cyc=9142883 t=182857752000 ns : S_POOL2 -> S_FC1
+[FSM] cyc=9405091 t=188101912000 ns : S_FC1 -> S_FC2
+[FSM] cyc=9405221 t=188104512000 ns : S_FC2 -> S_ARGMAX
+[FSM] cyc=9405222 t=188104532000 ns : S_ARGMAX -> S_DONE
+[FSM] cyc=9405223 t=188104552000 ns : S_DONE -> S_IDLE
+------------------------------------------------------------
+[SCOREBOARD] scenario=T3b_range_stress_all_min image=stress_all_min
+  cycles_to_done   : 2339013 (~46.780 ms @ 50 MHz)
+  class expected   : 1
+  class observed   : 1
+  score_0 expected : -38132 (0xffff6b0c)  Q7.8=-148.953125
+  score_0 observed : -38132 (0xffff6b0c)  Q7.8=-148.953125
+  score_1 expected : 57933 (0x0000e24d)  Q7.8=226.300781
+  score_1 observed : 57933 (0x0000e24d)  Q7.8=226.300781
+  VERDICT: MATCH SUCCESS (bit-exact)
+------------------------------------------------------------
+
+[T4] reset re-applied in idle + 100-cycle idle stability watch
+
+================ FUNCTIONAL COVERAGE REPORT ================
+bin                                            hit  samples
+                            fsm.state.S_IDLE  Y  49278
+                           fsm.state.S_CONV1  Y  3538944
+                           fsm.state.S_POOL1  Y  32768
+                           fsm.state.S_CONV2  Y  4718592
+                           fsm.state.S_POOL2  Y  16384
+                             fsm.state.S_FC1  Y  1048832
+                             fsm.state.S_FC2  Y  520
+                          fsm.state.S_ARGMAX  Y  4
+                            fsm.state.S_DONE  Y  4
+                          ev.done_pulse_1cyc  Y  4
+                   ev.start_accepted_in_idle  Y  4
+                     scn.busy_start_injected  Y  1
+                    scn.busy_start_no_effect  Y  1
+                    scn.back_to_back_restart  Y  1
+                           scn.reset_in_idle  Y  1
+                   scn.idle_stability_100cyc  Y  1
+                 conv1.first_mac_oc0_oh0_ow0  Y  4
+                conv1.last_mac_oc7_oh63_ow63  Y  4
+                 conv2.first_mac_oc0_oh0_ow0  Y  4
+               conv2.last_mac_oc15_oh31_ow31  Y  4
+                   conv1.clamp_saturate_high  Y  4032
+                    conv1.clamp_saturate_low  Y  62
+                   conv2.clamp_saturate_high  -  0
+                    conv2.clamp_saturate_low  Y  930
+                     fc1.clamp_saturate_high  Y  20
+                      fc1.clamp_saturate_low  Y  28
+                      pool1.max_of_relu_zero  Y  14967
+                      pool2.max_of_relu_zero  Y  7489
+                      fc1.relu_zeroes_fc1out  Y  73
+                        mult.conv1.pos_x_pos  Y  513510
+                        mult.conv1.pos_x_neg  Y  529178
+                        mult.conv1.neg_x_pos  Y  1136770
+                        mult.conv1.neg_x_neg  Y  1218398
+                        mult.conv2.pos_x_pos  Y  2396160
+                        mult.conv2.pos_x_neg  Y  2256896
+                        mult.conv2.neg_x_pos  -  0
+                        mult.conv2.neg_x_neg  -  0
+                            pix.addr_first_0  Y  4
+                         pix.addr_last_12287  Y  4
+                           pix.data_negative  Y  35324
+                           pix.data_positive  Y  13828
+                           fc1.i_cnt_first_0  Y  256
+                         fc1.i_cnt_last_4096  Y  256
+                         fc1.last_neuron_n63  Y  4
+                          fc2.last_neuron_n1  Y  4
+                obs.fc1_rom_addr_wrap_benign  Y  4
+                      ev.outputs_stable_hold  Y  9405313
+                       argmax.class0_healthy  Y  2
+                     argmax.class1_unhealthy  Y  2
+                 argmax.tie_uncovered_corner  -  0
+                    ev.mac_zero_at_fc1_entry  Y  4
+                    ev.mac_zero_at_fc2_entry  Y  4
+                  ev.mac_zero_at_conv2_entry  Y  4
+TOTAL: 49/53 bins covered = 92%
+
+FSM arc matrix [from][to] (hits):
+     from\to 0  1  2  3  4  5  6  7  8
+      0      49274  4  0  0  0  0  0  0  0
+      1      0  3538940  4  0  0  0  0  0  0
+      2      0  0  32764  4  0  0  0  0  0
+      3      0  0  0  4718588  4  0  0  0  0
+      4      0  0  0  0  16380  4  0  0  0
+      5      0  0  0  0  0  1048828  4  0  0
+      6      0  0  0  0  0  0  516  4  0
+      7      0  0  0  0  0  0  0  0  4
+      8      4  0  0  0  0  0  0  0  0
+============================================================
+
+=============== UNREACHABLE-BIN ANALYSIS (evidence) ===============
+mult.conv2.neg_x_pos / neg_x_neg : ARCHITECTURALLY UNREACHABLE -
+  conv2 operand padded_pool1 is a pool1 output = max(ReLU(x)) >= 0,
+  so the conv2 multiplier can never see a negative activation.
+conv2.clamp_saturate_high        : UNREACHABLE with these weights -
+  all 16 conv2 output-channel kernel sums are negative (max -6738),
+  so driving activations up drives conv2 outputs negative; the max
+  positive pre-clamp excursion observed on all 40 dataset vectors
+  plus adversarial patterns is +715 << 32767.
+argmax.tie_uncovered_corner      : UNREACHABLE with fixed ROM weights -
+  min |score_0 - score_1| over the dataset = 24 (Q7.8 LSBs); a tie
+  requires a different weight set (kept as a regression guard bin).
+Reachable-bin coverage: 49/49 = 100%.
+====================================================================
+
+===================== VERIFICATION SUMMARY =====================
+  tests run            : 4
+  tests passed         : 4
+  tests failed         : 0
+  assertions executed  : 75412092
+  assertion failures   : 0
+  per-layer cycles     : CONV1=884736 POOL1=8192 CONV2=1179648 POOL2=4096 FC1=262208 FC2=130 ARGMAX=1 DONE=1
+  FINAL VERDICT        : PASS
+=================================================================
+$finish called at time : 188106671 ns : File "/home/mister/Downloads/MTech-CNN-Plant-Health-Accelerator/verification/coverification_package/tb_cnn_top_coverification.sv" Line 748
+run: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:56 . Memory (MB): peak = 1509.617 ; gain = 0.000 ; free physical = 2291 ; free virtual = 35015
+exit
+INFO: xsimkernel Simulation Memory Usage: 303772 KB (Peak: 348492 KB), Simulation CPU Usage: 57100 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 26 12:52:31 2026...
