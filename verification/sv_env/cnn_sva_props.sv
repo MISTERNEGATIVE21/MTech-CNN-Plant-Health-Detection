@@ -1,6 +1,6 @@
 //============================================================================
 // cnn_sva_props.sv -- SystemVerilog Assertions + functional-coverage
-//                     cover properties for the CNN Plant Health Accelerator.
+//                     cover properties for the CNN Plant Health Detection.
 //
 // Compiled with: Verilator 5.032 (--assert --coverage) in this environment.
 // The identical file can be bound into VCS / Xcelium / Questa with:

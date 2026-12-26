@@ -1,7 +1,7 @@
 
 ================================================================================
  FUNCTIONAL + CODE COVERAGE SIGN-OFF SUMMARY
- DUT: cnn_top_industrial (CNN Plant Health Accelerator, industrial rolled FSM)
+ DUT: cnn_top_industrial (CNN Plant Health Detection, industrial rolled FSM)
  Engine: Verilator 5.054 (--coverage --assert --timing), SVA per IEEE 1800
 ================================================================================
 

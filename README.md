@@ -11,10 +11,10 @@
 [![FPGA](https://img.shields.io/badge/FPGA-ZedBoard%20%7C%20Zybo%20Z10-2e74b5?style=flat-square)](fpga/)
 [![ASIC Multi-PDK](https://img.shields.io/badge/ASIC-7%20PDKs%20(7nm--180nm)-0f766e?style=flat-square)](asic/)
 [![Edge AI](https://img.shields.io/badge/Edge%20AI-Arduino%20UNO%20Q%20%7C%20LiteRT-b45309?style=flat-square)](edge_ai_uno_q/)
-[![GitHub Pages](https://img.shields.io/badge/Website-Live%20Showcase-2563eb?style=flat-square)](https://misternegative21.github.io/MTech-CNN-Plant-Health-Accelerator/)
+[![GitHub Pages](https://img.shields.io/badge/Website-Live%20Showcase-2563eb?style=flat-square)](https://misternegative21.github.io/MTech-CNN-Plant-Health-Detection/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
-[**Interactive Project Website**](https://misternegative21.github.io/MTech-CNN-Plant-Health-Accelerator/) &bull; [**DUT & TB Architecture (PDF)**](verification/reports/CNN_DUT_Testbench_Architecture.pdf) &bull; [**SV Verification Suite**](verification/) &bull; [**Final Thesis PDF**](docs/thesis/Rajarshi_Mondal_MT24MVD018_final.pdf) &bull; [**Presentation Slides**](docs/presentations/Rajarshi_Mondal_MT24MVD18.pdf)
+[**Interactive Project Website**](https://misternegative21.github.io/MTech-CNN-Plant-Health-Detection/) &bull; [**DUT & TB Architecture (PDF)**](verification/reports/CNN_DUT_Testbench_Architecture.pdf) &bull; [**SV Verification Suite**](verification/) &bull; [**Final Thesis PDF**](docs/thesis/Rajarshi_Mondal_MT24MVD018_final.pdf) &bull; [**Presentation Slides**](docs/presentations/Rajarshi_Mondal_MT24MVD18.pdf)
 
 </div>
 
@@ -61,7 +61,7 @@ flowchart LR
 ### 1. SystemVerilog Verification, Coverage & Functional Accuracy
 
 <p align="center">
-  <img src="docs/assets/img/dut_tb_arch-1.png" width="96%" alt="CNN Plant Health Accelerator DUT & Testbench Architecture" />
+  <img src="docs/assets/img/dut_tb_arch-1.png" width="96%" alt="CNN Plant Health Detection DUT & Testbench Architecture" />
 </p>
 
 | Verification Engine | Target RTL / Model | Scope & Result | Report / Log |
@@ -138,7 +138,7 @@ See [`verification/README.md`](verification/README.md) for the full 59-bin break
 ## Repository Structure
 
 ```text
-MTech-CNN-Plant-Health-Accelerator/
+MTech-CNN-Plant-Health-Detection/
 ├── rtl/
 │   ├── behavioral_unrolled/     # 64x64x3 behavioral & Verilator RTL + model_config.json
 │   ├── synthesizable_rolled/    # Yosys block-RAM/ROM rolled RTL (429 primitives) + synth.ys

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CNN Accelerator for Plant Health Detection | Edge AI, FPGA &amp; Multi-PDK ASIC</title>
-  <meta name="description" content="M.Tech Thesis by Rajarshi Mondal (MT24MVD018, VNIT Nagpur): CNN Plant Health Accelerator across Arduino UNO Q Edge AI, Zynq FPGA, and 7-PDK ASIC (7nm-180nm)." />
+  <meta name="description" content="M.Tech Thesis by Rajarshi Mondal (MT24MVD018, VNIT Nagpur): CNN Plant Health Detection across Arduino UNO Q Edge AI, Zynq FPGA, and 7-PDK ASIC (7nm-180nm)." />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <div class="brand"><span class="brand-dot"></span> CNN Plant Health Accelerator</div>
+      <div class="brand"><span class="brand-dot"></span> CNN Plant Health Detection</div>
       <nav class="nav-links">
         <a href="#pipeline">Pipeline</a>
         <a href="#architecture">RTL &amp; Edge</a>
@@ -43,7 +43,7 @@
           <a class="btn" href="verification/CNN_DUT_Testbench_Architecture.pdf">DUT &amp; TB Architecture (PDF)</a>
           <a class="btn" href="#ppa">Multi-PDK PPA</a>
           <a class="btn" href="thesis/Rajarshi_Mondal_MT24MVD018_final.pdf">Final Thesis (PDF)</a>
-          <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator">GitHub Repository</a>
+          <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection">GitHub Repository</a>
         </div>
 
         <div class="kpi-grid">
@@ -413,14 +413,14 @@
             <h3>Synthesis &amp; Validation Reports</h3>
             <p>OpenROAD 3-PDK layout metrics, Yosys rolled 429-cell report, cross-engine validation, and 166.5 GB OOM study.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-              <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator/blob/main/docs/reports/multi_pdk_report.md" target="_blank" rel="noopener">Multi-PDK</a>
-              <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator/blob/main/docs/reports/synthesizable_full_model_report.md" target="_blank" rel="noopener">Rolled Synth</a>
-              <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator/blob/main/docs/reports/unrolled_oom_postmortem.md" target="_blank" rel="noopener">OOM Study</a>
+              <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/blob/main/docs/reports/multi_pdk_report.md" target="_blank" rel="noopener">Multi-PDK</a>
+              <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/blob/main/docs/reports/synthesizable_full_model_report.md" target="_blank" rel="noopener">Rolled Synth</a>
+              <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/blob/main/docs/reports/unrolled_oom_postmortem.md" target="_blank" rel="noopener">OOM Study</a>
             </div>
           </div>
         </div>
-        <pre class="code-block">git clone https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator.git
-cd MTech-CNN-Plant-Health-Accelerator
+        <pre class="code-block">git clone https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection.git
+cd MTech-CNN-Plant-Health-Detection
 cd verification/verify_sim/sim &amp;&amp; bash run_verilator.sh all      # 22-test SV + SVA + fault + coverage
 cd ../../coverification_package &amp;&amp; bash run_coverification.sh     # Dual-engine Icarus + Verilator</pre>
       </div>

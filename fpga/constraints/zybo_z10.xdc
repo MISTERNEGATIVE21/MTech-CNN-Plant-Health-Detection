@@ -1,5 +1,5 @@
 ##============================================================================
-## Zybo Z10 Constraints for CNN Plant Health Detector
+## Zybo Z10 Constraints for CNN Plant Health Detection
 ## FPGA: XC7Z010-1CLG400C
 ##============================================================================
 

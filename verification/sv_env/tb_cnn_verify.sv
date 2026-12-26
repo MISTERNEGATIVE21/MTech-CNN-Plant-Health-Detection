@@ -1,6 +1,6 @@
 //============================================================================
 // tb_cnn_verify.sv -- Top-level verification testbench for the
-//                     CNN Plant Health Accelerator (cnn_top_industrial).
+//                     CNN Plant Health Detection (cnn_top_industrial).
 //
 // Senior-VE verification environment features:
 //   * Portable SV (compiles under Icarus Verilog 12 AND Verilator 5.032;

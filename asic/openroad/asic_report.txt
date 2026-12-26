@@ -1,5 +1,5 @@
 ============================================================
-CNN PLANT HEALTH DETECTOR - ASIC IMPLEMENTATION REPORT
+CNN PLANT HEALTH DETECTION - ASIC IMPLEMENTATION REPORT
 ============================================================
 
 Design: cnn_asic_top

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 golden_model.py -- Bit-exact fixed-point golden reference for the
-CNN Plant Health Accelerator (industrial rolled DUT contract).
+CNN Plant Health Detection (industrial rolled DUT contract).
 
 Semantics modelled EXACTLY from the RTL:
   * Activations : signed 16-bit  Q7.8   (scale 256)

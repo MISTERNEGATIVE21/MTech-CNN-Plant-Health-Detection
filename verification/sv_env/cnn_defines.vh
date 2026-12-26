@@ -1,5 +1,5 @@
 //============================================================================
-// cnn_defines.vh -- Shared defines for the CNN Plant Health Accelerator
+// cnn_defines.vh -- Shared defines for the CNN Plant Health Detection
 //                   verification environment (must match the DUT).
 //============================================================================
 `ifndef CNN_DEFINES_VH

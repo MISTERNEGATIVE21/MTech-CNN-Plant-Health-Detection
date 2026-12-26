@@ -209,7 +209,7 @@ module tb_cnn_fpga;
     initial begin
         $display("");
         $display("############################################################");
-        $display("#  CNN FPGA TESTBENCH - Plant Health Detector              #");
+        $display("#  CNN FPGA TESTBENCH - Plant Health Detection              #");
         $display("#  Testing LED output encoding:                            #");
         $display("#    Healthy   = 2 LEDs (led_result = 4'b0010)             #");
         $display("#    Unhealthy = 1 LED  (led_result = 4'b0001)             #");

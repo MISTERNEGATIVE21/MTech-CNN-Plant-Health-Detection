@@ -364,7 +364,7 @@ def generate_vivado_tcl(logger, board_key, vivado_path, rtl_files, xdc_path, mem
 
     tcl_content = f"""\
 #=============================================================================
-# Auto-Generated Vivado TCL Script for CNN Plant Health Detector
+# Auto-Generated Vivado TCL Script for CNN Plant Health Detection
 # Board: {cfg['name']} ({cfg['part']})
 # Generated: {datetime.now().isoformat()}
 #=============================================================================

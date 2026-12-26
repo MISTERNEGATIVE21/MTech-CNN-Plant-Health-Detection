@@ -1,5 +1,5 @@
 //============================================================================
-// Memory Wrapper Modules for CNN Plant Health Detector Accelerator
+// Memory Wrapper Modules for CNN Plant Health Detection Accelerator
 // Designed for remote synthesis with Cadence Genus and Synopsys DC.
 //
 // These wrapper modules encapsulate the large memory arrays so that they

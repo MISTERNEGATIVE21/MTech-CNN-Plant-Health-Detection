@@ -1,5 +1,5 @@
 #=============================================================================
-# Auto-Generated Vivado TCL Script for CNN Plant Health Detector
+# Auto-Generated Vivado TCL Script for CNN Plant Health Detection
 # Board: Zybo Z10 (xc7z010-1clg400c)
 # Generated: 2026-04-17T20:50:35.691553
 #=============================================================================

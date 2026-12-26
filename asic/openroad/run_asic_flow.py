@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ASIC Flow: RTL-to-GDS2 for CNN Plant Health Detector using SiliconCompiler + Sky130
+ASIC Flow: RTL-to-GDS2 for CNN Plant Health Detection using SiliconCompiler + Sky130
 Runs: Synthesis (Yosys) -> Floorplan -> Placement -> CTS -> Routing -> GDS2 (OpenROAD)
 """
 import os
@@ -64,7 +64,7 @@ def run_cnn_asic():
     # Run the flow
     print("=" * 60)
     print("Starting ASIC Flow: RTL -> GDS2")
-    print("Design: CNN Plant Health Detector (cnn_asic_top)")
+    print("Design: CNN Plant Health Detection (cnn_asic_top)")
     print("PDK: SkyWater 130nm HD")
     print("Target: 50 MHz, 500um x 500um die")
     print("=" * 60)

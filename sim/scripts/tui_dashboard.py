@@ -49,7 +49,7 @@ class TUIDashboard:
 
             # Header
             stdscr.attron(curses.color_pair(1) | curses.A_BOLD)
-            stdscr.addstr(1, 4, "🍀 CNN PLANT HEALTH ACCELERATOR - DASHBOARD TUI 🍀")
+            stdscr.addstr(1, 4, "🍀 CNN PLANT HEALTH DETECTION - DASHBOARD TUI 🍀")
             stdscr.attroff(curses.color_pair(1) | curses.A_BOLD)
             stdscr.hline(2, 2, curses.ACS_HLINE, width - 4)
 

@@ -1,5 +1,5 @@
 ##============================================================================
-## Zedboard Constraints for CNN Plant Health Detector
+## Zedboard Constraints for CNN Plant Health Detection
 ## FPGA: XC7Z020-1CLG484
 ##============================================================================
 

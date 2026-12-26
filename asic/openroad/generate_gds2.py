@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate GDS2 layout for CNN Plant Health Detector ASIC using Sky130 PDK
+Generate GDS2 layout for CNN Plant Health Detection ASIC using Sky130 PDK
 Creates a complete chip layout with:
 - Standard cell placement for synthesized netlist
 - Power grid
@@ -25,7 +25,7 @@ def create_cnn_asic_layout():
     
     print("=" * 60)
     print("Creating CNN ASIC GDS2 Layout")
-    print("Design: cnn_asic_top (Plant Health Detector)")
+    print("Design: cnn_asic_top (Plant Health Detection)")
     print("PDK: SkyWater 130nm")
     print("=" * 60)
     
@@ -246,7 +246,7 @@ def create_cnn_asic_layout():
         vss_line.movey(y_pos + 1.5)
     
     # Add label text
-    chip.add_label(text="CNN_PLANT_HEALTH_DETECTOR", 
+    chip.add_label(text="CNN_PLANT_HEALTH_DETECTION", 
                    position=(die_width/2, die_height/2),
                    layer=(83, 0))
     chip.add_label(text="SKY130HD", 
@@ -273,7 +273,7 @@ def create_cnn_asic_layout():
     report_path = os.path.join(OUTPUT_DIR, "asic_report.txt")
     with open(report_path, 'w') as f:
         f.write("=" * 60 + "\n")
-        f.write("CNN PLANT HEALTH DETECTOR - ASIC IMPLEMENTATION REPORT\n")
+        f.write("CNN PLANT HEALTH DETECTION - ASIC IMPLEMENTATION REPORT\n")
         f.write("=" * 60 + "\n\n")
         f.write("Design: cnn_asic_top\n")
         f.write("Technology: SkyWater 130nm HD (High Density)\n")
