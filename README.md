@@ -73,6 +73,12 @@ flowchart LR
 | **Verilator Full Benchmark** | `cnn_top_vl.v` | **32/40 (80.0% accuracy)**, **95.0% Unhealthy recall (19/20)**, **65.0% Healthy spec (13/20)** | [`sim/results/verilator_results_20260524_173104.json`](sim/results/verilator_results_20260524_173104.json) |
 | **Synopsys VCS & Cadence Xcelium** | `cnn_top_industrial.v` | **2/2 tests, 100% bit-level scoreboard match** (`622/325`, `-1115/1003`) | [`sim/industrial_tb/logs/`](sim/industrial_tb/logs/) |
 | **Zybo Z10 FPGA Testbench** | `cnn_zybo_z10_top.v` | **3/4 (75.0%)** full inference log + idle LED test pass | [`fpga/logs/zybo_sim_log.txt`](fpga/logs/zybo_sim_log.txt) |
+| **Vivado 2026.1 ZedBoard (`xc7z020`)** | `cnn_top_industrial.v` (4-bank BRAM36) | **4/4 xsim PASS** · **1,480 LUTs, 1,739 FFs, 102/140 BRAM36, 7 DSPs** · **WNS +3.479 ns @ 25 MHz** · **0.149 W** · **1.8 MB `.bit`** | [`fpga/vivado_dut/`](fpga/vivado_dut/) |
+
+<p align="center">
+  <img src="fpga/vivado_dut/outputs/rtl_synthesized_schematic.png" width="49%" alt="Vivado Synthesized RTL Schematic" />
+  <img src="fpga/vivado_dut/outputs/rtl_synthesized_placement.png" width="49%" alt="Vivado Post-Route Zynq-7020 Placement Map" />
+</p>
 
 See [`verification/README.md`](verification/README.md) for the full 59-bin breakdown, unseen random-image & weight-perturbation compute proofs, and transparent audit notes (`c_rom_oor` 18-bit truncation, `conv2.clamp_saturate_high` reachability, and Verilator 5.054 script fixes).
 

@@ -2,6 +2,11 @@
 
 Complete, timing-closed, DRC-clean **Vivado 2026.1** synthesis, placement, routing, bitstream generation, and `xsim` behavioral verification for the exact rolled industrial CNN DUT (`cnn_top_industrial`) targeting **Digilent ZedBoard (`xc7z020clg484-1`)**.
 
+<p align="center">
+  <img src="outputs/rtl_synthesized_schematic.png" width="49%" alt="Vivado 2026.1 Synthesized RTL Hierarchy & Netlist Schematic" />
+  <img src="outputs/rtl_synthesized_placement.png" width="49%" alt="Vivado 2026.1 Post-Route Zynq-7020 Placement Map" />
+</p>
+
 ---
 
 ## Final Implementation Summary
