@@ -1,5 +1,18 @@
 # CUSTOM_CNN_FPGA
 
+---
+
+## Pretrained Baseline Models (GitHub Release Assets)
+
+Large trained baseline models are hosted in Release [`v1.0.0-models`](https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/releases/tag/v1.0.0-models) to keep `git clone` fast and stay below GitHub's 100 MB per-file limit:
+
+| Asset | Size | Download |
+| --- | ---: | --- |
+| `trained_keras_model.h5` | 97.2 MiB | [Download](https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/releases/download/v1.0.0-models/trained_keras_model.h5) |
+| `trained_pytorch_model_cleaned.onnx` | 59.6 MiB | [Download](https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/releases/download/v1.0.0-models/trained_pytorch_model_cleaned.onnx) |
+| `trained_pytorch_model.onnx` | 32.4 MiB | [Download](https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/releases/download/v1.0.0-models/trained_pytorch_model.onnx) |
+| `SHA256SUMS.txt` | 283 B | [Download](https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/releases/download/v1.0.0-models/SHA256SUMS.txt) |
+
 End-to-end toolkit for training CNN classifiers on cotton leaf diseases, exporting them to FPGA-friendly formats, and serving interactive demos. The project bundles TensorFlow/Keras, PyTorch, ONNX tooling, and hls4ml pipelines together with Docker-based workflows.
 
 ---

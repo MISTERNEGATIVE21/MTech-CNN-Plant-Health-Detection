@@ -14,7 +14,7 @@
 [![GitHub Pages](https://img.shields.io/badge/Website-Live%20Showcase-2563eb?style=flat-square)](https://misternegative21.github.io/MTech-CNN-Plant-Health-Detection/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
-[**Interactive Project Website**](https://misternegative21.github.io/MTech-CNN-Plant-Health-Detection/) &bull; [**DUT & TB Architecture (PDF)**](verification/reports/CNN_DUT_Testbench_Architecture.pdf) &bull; [**SV Verification Suite**](verification/) &bull; [**Final Thesis PDF**](docs/thesis/Rajarshi_Mondal_MT24MVD018_final.pdf) &bull; [**Presentation Slides**](docs/presentations/Rajarshi_Mondal_MT24MVD18.pdf)
+[**Interactive Project Website**](https://misternegative21.github.io/MTech-CNN-Plant-Health-Detection/) &bull; [**DUT & TB Architecture (PDF)**](verification/reports/CNN_DUT_Testbench_Architecture.pdf) &bull; [**SV Verification Suite**](verification/) &bull; [**Model Releases (`v1.0.0-models`)**](https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Detection/releases/tag/v1.0.0-models) &bull; [**Final Thesis PDF**](docs/thesis/Rajarshi_Mondal_MT24MVD018_final.pdf)
 
 </div>
 
